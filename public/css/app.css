@@ -222,3 +222,73 @@ a.tombol-garis { display: inline-block; }
   .foot-lebar { padding: 0 20px; }
   .foot-kolom { grid-template-columns: 1fr; gap: 28px; }
 }
+
+/* ===== Desain Figma: Beranda ===== */
+body.beranda .navbar { position: absolute; left: 0; right: 0; background: transparent; }
+body.beranda .notif { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); z-index: 30; border-radius: 8px; border: 1px solid var(--pasir); padding: 10px 24px; }
+
+.br-hero { position: relative; height: clamp(520px, 61.5vw, 880px); background: #2a1d17 url('../images/hero.jpg') left center / cover no-repeat; display: flex; align-items: center; color: #fff; }
+.br-hero-isi { margin-left: auto; width: 58%; text-align: center; padding: 60px 20px 0; }
+.br-hero .emblem { width: clamp(70px, 7.4vw, 108px); }
+.br-hero h1 { font-weight: 500; font-size: clamp(2.6rem, 5vw, 4.7rem); letter-spacing: 2px; color: #fff; line-height: 1.1; margin: 14px 0 8px; }
+.br-garis { display: block; margin: 0 auto; }
+.br-hero .br-garis { width: clamp(150px, 13vw, 200px); }
+.br-hero p { max-width: 610px; margin: 16px auto 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(.95rem, 1.35vw, 1.2rem); line-height: 1.5; }
+
+.br-judul-bagian { text-align: center; padding: 90px 20px 70px; }
+.br-judul-bagian h2 { font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: .5px; color: #3b2f2a; }
+.br-judul-bagian img { width: min(384px, 70%); margin-top: 6px; }
+.br-judul-alamat { padding-bottom: 110px; }
+
+.br-profil { background: var(--krem); padding: 70px 0 110px; }
+.br-profil-grid { display: grid; grid-template-columns: 45% 1fr; gap: 4%; align-items: start; position: relative; max-width: 1180px; margin: 0 auto; padding: 0 36px; }
+.br-profil-foto img { width: 100%; display: block; border-radius: 18px; }
+.br-profil-teks h2 { font-weight: 700; font-size: clamp(1.7rem, 2.7vw, 2.5rem); color: #2b2321; margin-bottom: 10px; }
+.br-profil-teks p { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; color: #2b2321; }
+.br-profil-teks p + p { margin-top: 4px; }
+.br-statistik { position: absolute; left: 30%; width: 66%; bottom: -36px; display: flex; background: var(--cokelat-tua); border-radius: 14px; overflow: hidden; }
+.br-statistik span { flex: 1; text-align: center; padding: 38px 10px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2vw, 1.7rem); color: #fff; border-left: 2px solid rgba(255, 255, 255, .85); }
+.br-statistik span:first-child { border-left: 0; }
+
+.br-mengapa-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 304px)); justify-content: space-between; max-width: 1060px; margin: 0 auto; padding: 0 20px 90px; }
+.br-kartu-krem { background: var(--krem); border-radius: 14px; padding: 28px 24px 30px; text-align: center; box-shadow: 0 5px 8px rgba(0, 0, 0, .35); }
+.br-kartu-krem img { height: 88px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 8px; }
+.br-kartu-krem h3 { font-size: 1.45rem; font-weight: 700; color: #3b2f2a; margin-bottom: 8px; }
+.br-kartu-krem p { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; line-height: 1.4; color: #2b2321; }
+
+.br-banner { height: clamp(180px, 30vw, 436px); background: #0f1a1a url('../images/banner-gentala.jpg') center / cover no-repeat; display: flex; align-items: center; justify-content: center; }
+.br-banner span { font-family: 'Cormorant Garamond', serif; font-weight: 500; color: #fff; font-size: clamp(2.2rem, 5.5vw, 5rem); letter-spacing: 2px; }
+
+.br-manfaat-band { background: var(--krem); padding: 80px 0; }
+.br-manfaat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+.br-kartu-gelap { background: var(--cokelat-tua); color: #fff; border-radius: 14px; padding: 36px 22px 44px; text-align: center; box-shadow: 0 6px 10px rgba(0, 0, 0, .45); }
+.br-kartu-gelap img { width: 66%; max-width: 177px; margin-bottom: 14px; }
+.br-kartu-gelap h3 { color: #fff; font-size: 1.45rem; font-weight: 700; margin-bottom: 8px; }
+.br-kartu-gelap p { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; line-height: 1.4; }
+
+.br-produk-grid { display: flex; justify-content: center; gap: clamp(30px, 9vw, 150px); flex-wrap: wrap; padding: 0 20px 20px; }
+.br-produk { width: 356px; max-width: 100%; background: var(--krem); border-radius: 14px; padding: 26px; box-shadow: 0 5px 8px rgba(0, 0, 0, .35); display: flex; flex-direction: column; }
+.br-produk-foto { display: block; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, .4); background: var(--pasir); margin-bottom: 14px; }
+.br-produk-foto img { width: 100%; height: 100%; object-fit: cover; }
+.br-produk h3 { font-size: 1.2rem; font-weight: 700; color: #3b2f2a; margin-bottom: 6px; }
+.br-produk p { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.02rem; line-height: 1.4; color: #2b2321; }
+.br-produk .br-meta { margin-top: 12px; }
+.br-beli { align-self: flex-end; margin-top: 16px; background: var(--cokelat-tua); color: #fff; border-radius: 999px; padding: 8px 36px; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+.br-beli:hover { background: var(--cokelat); }
+.br-kosong { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+
+.br-alamat-band { background: var(--krem); padding: 56px 20px 64px; }
+.br-peta-kotak { max-width: 1330px; margin: 0 auto; background: var(--cokelat-tua); border-radius: 14px; padding: 18px; box-shadow: 0 6px 10px rgba(0, 0, 0, .45); }
+.br-peta-kotak img { display: block; width: 100%; height: clamp(240px, 32vw, 460px); object-fit: cover; border-radius: 10px; }
+.br-peta-kotak p { color: #fff; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.15rem; text-align: center; margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .br-hero-isi { width: 100%; }
+  .br-mengapa-grid { grid-template-columns: 1fr; gap: 22px; max-width: 420px; }
+  .br-manfaat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .br-profil-grid { grid-template-columns: 1fr; gap: 22px; }
+  .br-statistik { position: static; width: 100%; margin-top: 8px; }
+  .br-manfaat-grid { grid-template-columns: 1fr; max-width: 360px; }
+}
