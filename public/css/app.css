@@ -172,3 +172,53 @@ a.tombol-garis { display: inline-block; }
   .isi-pesanan .mini-gambar { width: 56px; height: 56px; }
   .total-pesanan { grid-column: 1 / -1; text-align: left; }
 }
+
+/* ===== Desain Figma: navbar ===== */
+.navbar { background: var(--cokelat-tua); position: sticky; top: 0; z-index: 20; }
+.nav-isi { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 76px; padding: 0 36px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: #fff; }
+.brand-logo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.nav-menu { display: flex; gap: 26px; }
+.nav-menu a { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: #fff; }
+.nav-menu a:hover { color: var(--pasir); }
+.nav-aksi { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+.nav-aksi svg { width: 30px; height: 30px; stroke: #fff; fill: none; stroke-width: 1.6; display: block; }
+.nav-aksi a:hover svg { stroke: var(--pasir); }
+.nav-keluar { background: none; border: 0; color: #fff; font: 500 .88rem 'Inter', sans-serif; cursor: pointer; }
+.nav-keluar:hover { color: var(--pasir); }
+
+/* ===== Desain Figma: footer ===== */
+.ig-strip { background: var(--pasir); padding: 22px 0; }
+.foot-lebar { max-width: 1240px; margin: 0 auto; padding: 0 36px; }
+.ig-isi { display: inline-flex; align-items: center; gap: 12px; font-family: 'Cormorant Garamond', serif; color: var(--cokelat-tua); }
+.ig-isi img { width: 44px; height: auto; }
+.ig-isi strong { display: block; font-weight: 600; font-size: 1.05rem; line-height: 1.2; }
+.ig-isi small { font-size: .85rem; }
+.foot { position: relative; color: #fff; padding: 56px 0 60px; background: #1b1512 url('../images/footer-bg.jpg') center / cover no-repeat; }
+.foot::before { content: ''; position: absolute; inset: 0; background: rgba(20, 14, 11, .55); }
+.foot > * { position: relative; }
+.foot-judul-kotak { display: flex; align-items: center; gap: 12px; width: max-content; margin: 0 auto; border: 2px solid #fff; padding: 12px 26px; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; }
+.foot-judul-kotak img { width: 36px; height: 36px; border-radius: 50%; }
+.foot-kolom { display: grid; grid-template-columns: 1.1fr .8fr 1.6fr; gap: 40px; margin-top: 44px; }
+.foot-h { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #fff; border-left: 3px solid #fff; padding-left: 12px; margin-bottom: 18px; }
+.foot-tentang { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 500; line-height: 1.5; max-width: 320px; }
+.foot-menu { list-style: none; }
+.foot-menu a { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; padding: 3px 0; }
+.foot-menu a:hover { color: var(--pasir); }
+.kartu-kontak { display: flex; align-items: center; gap: 16px; background: rgba(110, 110, 110, .45); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+.kartu-kontak:hover { background: rgba(130, 130, 130, .55); }
+.kk-ikon { width: 56px; height: 56px; background: #e6e1de; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kk-ikon img { width: 34px; height: auto; }
+.kk-teks strong { display: block; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 1.05rem; }
+.kk-teks small { font: 400 .75rem 'Inter', sans-serif; color: #e8e8e8; }
+
+@media (max-width: 760px) {
+  .nav-isi { grid-template-columns: 1fr auto; height: auto; padding: 10px 16px; row-gap: 6px; }
+  .nav-menu { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 18px; }
+  .nav-menu a { font-size: 1.15rem; }
+  .brand { font-size: 1.25rem; }
+  .brand-logo { width: 40px; height: 40px; }
+  .nav-aksi { gap: 14px; }
+  .foot-lebar { padding: 0 20px; }
+  .foot-kolom { grid-template-columns: 1fr; gap: 28px; }
+}
