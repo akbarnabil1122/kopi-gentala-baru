@@ -3,106 +3,92 @@
 @section('title', 'Checkout - Kopi Gentala')
 
 @section('content')
-<section class="blok">
-    <div class="container">
-        <form method="POST" action="{{ route('checkout.simpan') }}" class="checkout-grid">
-            @csrf
+<section class="co-wrap">
+    <form method="POST" action="{{ route('checkout.simpan') }}" class="co-grid">
+        @csrf
 
-            <div class="panel">
-                <h3>Detail Alamat</h3>
+        <div class="co-panel">
+            <h2>Detail Alamat</h2>
 
-                @if ($errors->any())
-                    <div class="galat">
-                        @foreach ($errors->all() as $pesan)
-                            <div>{{ $pesan }}</div>
-                        @endforeach
-                    </div>
-                @endif
-
-                <label for="nama_penerima">Nama penerima</label>
-                <input type="text" id="nama_penerima" name="nama_penerima" value="{{ old('nama_penerima', $pelanggan->nama_pelanggan) }}" required>
-
-                <div class="dua-kolom">
-                    <div>
-                        <label for="email">Email</label>
-                        <input type="email" id="email" value="{{ $pelanggan->email }}" readonly>
-                    </div>
-                    <div>
-                        <label for="no_telepon">No. HP</label>
-                        <input type="tel" id="no_telepon" name="no_telepon" value="{{ old('no_telepon', $pelanggan->no_telepon) }}" required>
-                    </div>
+            @if ($errors->any())
+                <div class="galat">
+                    @foreach ($errors->all() as $pesan)
+                        <div>{{ $pesan }}</div>
+                    @endforeach
                 </div>
+            @endif
 
-                <label for="negara">Negara</label>
-                <input type="text" id="negara" name="negara" value="{{ old('negara', 'Indonesia') }}" required>
+            <input type="text" name="nama_penerima" value="{{ old('nama_penerima', $pelanggan->nama_pelanggan) }}" placeholder="Nama" aria-label="Nama" required>
 
-                <label for="kota_kecamatan">Kota dan Kecamatan</label>
-                <input type="text" id="kota_kecamatan" name="kota_kecamatan" value="{{ old('kota_kecamatan') }}" placeholder="Contoh: Kota Jambi, Telanaipura" required>
-
-                <label for="alamat_lengkap">Alamat lengkap</label>
-                <textarea id="alamat_lengkap" name="alamat_lengkap" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, patokan" required>{{ old('alamat_lengkap', $pelanggan->alamat) }}</textarea>
-
-                <label for="catatan">Catatan untuk penjual (opsional)</label>
-                <textarea id="catatan" name="catatan" rows="2">{{ old('catatan') }}</textarea>
-
-                <h3 class="sub-judul">Metode Pengiriman</h3>
-                <div class="opsi-grup">
-                    <label class="opsi">
-                        <input type="radio" name="metode_pengiriman" value="Antar Langsung" data-ongkir="0" @checked(old('metode_pengiriman', 'Ekspedisi') === 'Antar Langsung')>
-                        <span>Antar Langsung <small>Gratis, untuk area dekat</small></span>
-                    </label>
-                    <label class="opsi">
-                        <input type="radio" name="metode_pengiriman" value="Ekspedisi" data-ongkir="{{ $ongkirEkspedisi }}" @checked(old('metode_pengiriman', 'Ekspedisi') === 'Ekspedisi')>
-                        <span>Ekspedisi <small>Rp{{ number_format($ongkirEkspedisi, 0, ',', '.') }}</small></span>
-                    </label>
-                </div>
-
-                <h3 class="sub-judul">Metode Pembayaran</h3>
-                <div class="opsi-grup">
-                    <label class="opsi">
-                        <input type="radio" name="metode_pembayaran" value="QRIS" checked>
-                        <span>QRIS</span>
-                    </label>
-                    <label class="opsi opsi-mati">
-                        <input type="radio" disabled>
-                        <span>Transfer Bank <small>Segera hadir</small></span>
-                    </label>
-                </div>
+            <div class="co-dua">
+                <input type="email" value="{{ $pelanggan->email }}" placeholder="Email" aria-label="Email" readonly>
+                <input type="tel" name="no_telepon" value="{{ old('no_telepon', $pelanggan->no_telepon) }}" placeholder="No. Hp" aria-label="No. Hp" required>
             </div>
 
-            <aside class="panel">
-                <h3>Ringkasan Pesanan</h3>
+            <input type="text" name="negara" value="{{ old('negara', 'Indonesia') }}" placeholder="Negara" aria-label="Negara" required>
 
-                @foreach ($item as $i)
-                    <div class="baris-ringkasan">
-                        <div class="mini-gambar">
-                            @if ($i->produk->gambar)
-                                <img src="{{ asset('images/produk/'.$i->produk->gambar) }}" alt="{{ $i->produk->nama_produk }}">
-                            @endif
-                        </div>
-                        <div>
-                            <strong>{{ $i->produk->nama_produk }}</strong>
-                            <p>{{ $i->jumlah }} x Rp{{ number_format($i->produk->harga, 0, ',', '.') }}</p>
-                        </div>
-                        <div class="kanan">Rp{{ number_format($i->produk->harga * $i->jumlah, 0, ',', '.') }}</div>
+            <input type="text" name="kota_kecamatan" value="{{ old('kota_kecamatan') }}" placeholder="Kota dan Kecamatan" aria-label="Kota dan Kecamatan" required>
+
+            <textarea name="alamat_lengkap" placeholder="Deskripsi (nama jalan, nomor rumah, RT/RW, patokan)" aria-label="Deskripsi alamat lengkap" required>{{ old('alamat_lengkap', $pelanggan->alamat) }}</textarea>
+
+            <input type="text" name="catatan" value="{{ old('catatan') }}" placeholder="Catatan untuk penjual (opsional)" aria-label="Catatan untuk penjual">
+
+            <h2 class="co-sub">Metode Pengiriman</h2>
+            <label class="co-opsi">
+                <input type="radio" name="metode_pengiriman" value="Antar Langsung" data-ongkir="0" @checked(old('metode_pengiriman', 'Ekspedisi') === 'Antar Langsung')>
+                <span>Antar Langsung (Gratis, untuk area dekat)</span>
+            </label>
+            <label class="co-opsi">
+                <input type="radio" name="metode_pengiriman" value="Ekspedisi" data-ongkir="{{ $ongkirEkspedisi }}" @checked(old('metode_pengiriman', 'Ekspedisi') === 'Ekspedisi')>
+                <span>Ekspedisi (Rp {{ number_format($ongkirEkspedisi, 0, ',', '.') }})</span>
+            </label>
+
+            <h2 class="co-sub">Metode Pembayaran</h2>
+            <label class="co-opsi">
+                <input type="radio" name="metode_pembayaran" value="QRIS" checked>
+                <span>Qris</span>
+            </label>
+            <label class="co-opsi mati">
+                <input type="radio" disabled>
+                <span>Transfer Bank (segera Hadir)</span>
+            </label>
+        </div>
+
+        <aside class="co-panel co-ringkasan">
+            @foreach ($item as $i)
+                @php
+                    $foto = $i->produk->url_gambar ?? ($i->produk->gambar ? asset('images/produk/'.$i->produk->gambar) : null);
+                @endphp
+                <div class="co-produk">
+                    <div class="co-foto">
+                        @if ($foto)
+                            <img src="{{ $foto }}" alt="{{ $i->produk->nama_produk }}">
+                        @endif
                     </div>
-                @endforeach
-
-                <div class="rincian">
-                    <div><span>Subtotal pesanan</span><span>Rp{{ number_format($subtotal, 0, ',', '.') }}</span></div>
-                    <div><span>Subtotal pengiriman</span><span id="ongkir-teks"></span></div>
-                    <div class="total"><span>Subtotal pembayaran</span><span id="total-teks"></span></div>
+                    <div>
+                        <p class="co-nama">{{ $i->produk->nama_produk }}</p>
+                        <p class="co-harga">Rp. {{ number_format($i->produk->harga, 0, ',', '.') }}</p>
+                        @if ($i->jumlah > 1)
+                            <p class="co-qty">Jumlah: {{ $i->jumlah }}</p>
+                        @endif
+                    </div>
                 </div>
+            @endforeach
 
-                <button type="submit" class="tombol tombol-penuh">Buat Pesanan</button>
-            </aside>
-        </form>
-    </div>
+            <div class="co-rincian">
+                <div><span>Subtotal pesanan</span><span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span></div>
+                <div><span>Subtotal pengiriman</span><span id="ongkir-teks"></span></div>
+                <div class="total"><span>Subtotal Pembayaran</span><span id="total-teks"></span></div>
+            </div>
+
+            <button type="submit" class="co-buat">Buat Pesanan</button>
+        </aside>
+    </form>
 </section>
 
 <script>
     const subtotal = {{ (int) round($subtotal) }};
-    const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
 
     function hitung() {
         const pilih = document.querySelector('input[name="metode_pengiriman"]:checked');
