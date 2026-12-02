@@ -3,28 +3,29 @@
 @section('title', 'Produk - Kopi Gentala')
 
 @section('content')
-<section class="blok">
-    <div class="container">
-        <h2 class="judul">PRODUK KAMI</h2>
-        <div class="grid grid-2">
-            @forelse ($produk as $p)
-                <div class="kartu">
-                    <a href="{{ route('produk.detail', $p) }}" class="produk-gambar">
-                        @if ($p->gambar)
-                            <img src="{{ asset('images/produk/'.$p->gambar) }}" alt="{{ $p->nama_produk }}">
-                        @else
-                            <span>Foto produk</span>
-                        @endif
-                    </a>
-                    <h3><a href="{{ route('produk.detail', $p) }}">{{ $p->nama_produk }}</a></h3>
-                    <p>Berat: {{ $p->ukuran_kemasan }} gr</p>
-                    <p class="harga">Rp{{ number_format($p->harga, 0, ',', '.') }}</p>
-                    <a href="{{ route('produk.detail', $p) }}" class="tombol">Lihat Detail</a>
-                </div>
-            @empty
-                <p class="teks-tengah">Produk belum tersedia.</p>
-            @endforelse
-        </div>
-    </div>
+<div class="br-judul-bagian">
+    <h2>PRODUK KAMI</h2>
+    <img src="{{ asset('images/garis-gelap.png') }}" alt="">
+</div>
+
+<section class="br-produk-grid br-produk-halaman">
+    @forelse ($produk as $p)
+        @php
+            $foto = $p->url_gambar ?? ($p->gambar ? asset('images/produk/'.$p->gambar) : null);
+        @endphp
+        <article class="br-produk">
+            <a href="{{ route('produk.detail', $p) }}" class="br-produk-foto">
+                @if ($foto)
+                    <img src="{{ $foto }}" alt="{{ $p->nama_produk }}">
+                @endif
+            </a>
+            <h3>{{ $p->nama_produk }}</h3>
+            <p>{{ $p->deskripsi }}</p>
+            <p class="br-meta">Berat: {{ $p->ukuran_kemasan }} gr<br>Harga: Rp{{ number_format($p->harga, 0, ',', '.') }}</p>
+            <a href="{{ route('produk.detail', $p) }}" class="br-beli">Beli</a>
+        </article>
+    @empty
+        <p class="br-kosong">Produk belum tersedia.</p>
+    @endforelse
 </section>
 @endsection
