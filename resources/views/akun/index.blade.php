@@ -1,311 +1,132 @@
-
 @extends('layouts.app')
 
 @section('title', 'Akun Saya - Kopi Gentala')
 
 @section('content')
-<section class="blok">
-    <div class="container isi-sempit">
-        <h2 class="judul rata-kiri">Akun Saya</h2>
+<section class="ak-wrap">
+    <h1>Akun Saya</h1>
 
-        @if ($pelanggan)
-            <div class="sapaan">
-                Halo {{ $pelanggan->nama_pelanggan }}, Silahkan Berbelanja di Kopi Gentala
-            </div>
-        @else
-            <div class="sapaan sapaan-tamu">
-                <span>Miliki Akun untuk mendapatkan penawaran terbaik!</span>
-                <span class="aksi">
-                    <a href="{{ route('login') }}" class="tombol kecil">Masuk</a>
-                    <a href="{{ route('daftar') }}" class="tombol-garis kecil">Daftar</a>
-                </span>
-            </div>
+    @if ($pelanggan)
+        <div class="ak-sapaan">
+            <span>Halo {{ \Illuminate\Support\Str::words($pelanggan->nama_pelanggan, 1, '') }}, Silahkan Berbelanja di Kopi Gentala</span>
+        </div>
+    @else
+        <div class="ak-sapaan">
+            <span>Miliki Akun untuk mendapatkan penawaran terbaik!</span>
+            <span class="ak-sapaan-aksi">
+                <a href="{{ route('login') }}" class="ak-btn">Masuk</a>
+                <a href="{{ route('daftar') }}" class="ak-btn">Daftar</a>
+            </span>
+        </div>
+    @endif
+
+    <div class="ak-panel">
+        <div class="ak-tab">
+            <a href="{{ route('akun') }}" class="{{ $tab === 'pesanan' ? 'aktif' : '' }}">Pesanan</a>
+            <a href="{{ route('akun', ['tab' => 'riwayat']) }}" class="{{ $tab === 'riwayat' ? 'aktif' : '' }}">Riwayat Pesanan</a>
+        </div>
+
+        @if ($daftar->isNotEmpty())
+            <h2>Pesanan Saya</h2>
         @endif
 
-        <div class="tab-akun">
-            <a href="{{ route('akun') }}"
-               class="{{ $tab === 'pesanan' ? 'aktif' : '' }}">
-                Pesanan
-            </a>
+        @forelse ($daftar as $p)
+            @php
+                $bayar = $p->pembayaran;
+                $kirim = $p->pengiriman;
+                $pertama = $p->detail->first();
+                $lain = $p->detail->slice(1);
+                $ongkir = $kirim ? $kirim->biaya_kirim : 0;
+                $total = $bayar ? $bayar->jumlah_bayar : ($p->total_harga + $ongkir);
+                $selesaiAtauBatal = in_array($p->status_pesanan, ['Selesai', 'Dibatalkan']);
+                $foto = $pertama ? ($pertama->produk->url_gambar ?? ($pertama->produk->gambar ? asset('images/produk/'.$pertama->produk->gambar) : null)) : null;
+            @endphp
 
-            <a href="{{ route('akun', ['tab' => 'riwayat']) }}"
-               class="{{ $tab === 'riwayat' ? 'aktif' : '' }}">
-                Riwayat Pesanan
-            </a>
-        </div>
+            <article class="ak-kartu">
+                <p class="ak-ref">Pesanan #{{ $p->id_pesanan }} &middot; {{ $p->tanggal_pesanan->translatedFormat('d F Y, H:i') }}</p>
 
-        <div class="panel-akun">
-            <h3>{{ $tab === 'pesanan' ? 'Pesanan Saya' : 'Riwayat Pesanan' }}</h3>
-
-            @forelse ($daftar as $p)
-                @php
-                    $bayar = $p->pembayaran;
-                    $kirim = $p->pengiriman;
-                    $pertama = $p->detail->first();
-                    $lain = $p->detail->slice(1);
-
-                    $ongkir = $kirim ? $kirim->biaya_kirim : 0;
-                    $total = $bayar
-                        ? $bayar->jumlah_bayar
-                        : ($p->total_harga + $ongkir);
-
-                    $kelasPesanan = match ($p->status_pesanan) {
-                        'Selesai' => 'ok',
-                        'Dibatalkan' => 'gagal',
-                        default => 'proses',
-                    };
-
-                    $kelasBayar = $bayar ? match ($bayar->status_pembayaran) {
-                        'Sudah Dibayar' => 'ok',
-                        'Gagal' => 'gagal',
-                        default => 'proses',
-                    } : 'proses';
-
-                    // Informasi pembayaran hanya ditampilkan selama
-                    // pesanan masih menunggu diproses admin.
-                    $menungguPembayaran =
-                        $p->status_pesanan === 'Pesanan Masuk'
-                        && $bayar
-                        && $bayar->status_pembayaran === 'Menunggu Pembayaran';
-
-                @endphp
-
-                <article class="kartu-pesanan">
-
-                    <!-- KEPALA PESANAN -->
-
-                    <div class="kepala-pesanan">
-
-                        <div>
-                            <strong>Pesanan #{{ $p->id_pesanan }}</strong>
-
-                            <span class="tanggal">
-                                {{ $p->tanggal_pesanan->translatedFormat('d F Y, H:i') }}
-                            </span>
-                        </div>
-
-                        <div class="lencana-grup">
-
-                            <span class="lencana lencana-{{ $kelasPesanan }}">
-                                {{ $p->status_pesanan }}
-                            </span>
-
-                            @if ($menungguPembayaran)
-                                <span class="lencana lencana-{{ $kelasBayar }}">
-                                    {{ $bayar->status_pembayaran }}
-                                </span>
-                            @endif
-
-                        </div>
-
+                <div class="ak-utama">
+                    <div class="ak-foto">
+                        @if ($foto)
+                            <img src="{{ $foto }}" alt="{{ $pertama->produk->nama_produk }}">
+                        @endif
                     </div>
 
-                    <!-- INFORMASI PRODUK -->
-
-                    <div class="isi-pesanan">
-
-                        <div class="mini-gambar">
-                            @if ($pertama && $pertama->produk && $pertama->produk->gambar)
-                                <img
-                                    src="{{ asset('images/produk/'.$pertama->produk->gambar) }}"
-                                    alt="{{ $pertama->produk->nama_produk }}"
-                                >
-                            @endif
-                        </div>
-
-                        <div class="info-item">
-
-                            @if ($pertama && $pertama->produk)
-                                <strong>{{ $pertama->produk->nama_produk }}</strong>
-
-                                <p>
-                                    {{ $pertama->jumlah }} pcs
-                                    &times;
-                                    Rp{{ number_format($pertama->harga_satuan, 0, ',', '.') }}
-                                </p>
-                            @endif
-
-                            @if ($lain->isNotEmpty())
-                                <p class="stok-kecil">
-                                    <em>
-                                        +{{ $lain->count() }} produk lainnya
-                                        ({{ $lain->map(fn ($d) => $d->produk->nama_produk ?? 'Produk')->join(', ') }})
-                                    </em>
-                                </p>
-                            @endif
-
-                        </div>
-
-                        <div class="total-pesanan">
-                            <small>Total Belanja (Termasuk Ongkir)</small>
-
-                            <strong>
-                                Rp{{ number_format($total, 0, ',', '.') }}
-                            </strong>
-                        </div>
-
+                    <div>
+                        @if ($pertama)
+                            <p class="ak-nama">{{ $pertama->produk->nama_produk }}</p>
+                            <p class="ak-sub">Varian: {{ $pertama->produk->jenis_kopi }} ({{ $pertama->produk->ukuran_kemasan }} gr)</p>
+                            <p class="ak-sub">{{ $pertama->jumlah }} pcs &times; Rp {{ number_format($pertama->harga_satuan, 0, ',', '.') }}</p>
+                        @endif
+                        @if ($lain->isNotEmpty())
+                            <p class="ak-lain">+{{ $lain->count() }} produk lainnya ({{ $lain->map(fn ($d) => $d->produk->nama_produk)->join(', ') }})</p>
+                        @endif
                     </div>
 
-                    <!-- INFORMASI PENGIRIMAN DAN PEMBAYARAN -->
-
-                    <div class="kaki-pesanan">
-
-                        <div>
-
-                            @if ($kirim)
-
-                                @if ($kirim->metode_pengiriman === 'Ekspedisi')
-
-                                    Kurir:
-                                    <strong>
-                                        {{ $kirim->nama_ekspedisi ?? 'Menunggu diproses admin' }}
-                                    </strong>
-
-                                    @if ($kirim->no_resi)
-                                        &ndash; Resi:
-                                        <strong>{{ $kirim->no_resi }}</strong>
-                                    @endif
-
-                                @else
-
-                                    Pengiriman:
-                                    <strong>Antar Langsung</strong>
-
-                                @endif
-
-                                <br>
-
-                                <small>
-                                    Status pengiriman:
-                                    {{ $kirim->status_pengiriman }}
-                                </small>
-
-                                @if ($kirim->no_resi)
-                                    <br>
-
-                                    <a
-                                        href="{{ config('kopigentala.cek_resi_url') }}"
-                                        target="_blank"
-                                        rel="noopener"
-                                        class="tautan"
-                                    >
-                                        Cek Pengirimanmu di sini CekResi.com
-                                    </a>
-                                @endif
-
-                            @endif
-
-                        </div>
-
-                        <!-- TOMBOL BAYAR HANYA UNTUK PESANAN MASUK -->
-
-                        @if ($menungguPembayaran)
-                            <a
-                                href="{{ route('pembayaran.tampil', $p) }}"
-                                class="tombol kecil"
-                            >
-                                Bayar Sekarang
-                            </a>
-                        @endif
-
+                    <div class="ak-total">
+                        <small>Total Belanja (Termasuk Ongkir)</small>
+                        <strong>Rp {{ number_format($total, 0, ',', '.') }}</strong>
                     </div>
-
-                    <!-- DETAIL PESANAN -->
-
-                    <details class="detail-pesanan">
-
-                        <summary>Lihat detail pesanan</summary>
-
-                        <div class="rincian">
-
-                            @foreach ($p->detail as $d)
-
-                                <div>
-                                    <span>
-                                        {{ $d->produk->nama_produk ?? 'Produk' }}
-                                        ({{ $d->jumlah }}
-                                        &times;
-                                        Rp{{ number_format($d->harga_satuan, 0, ',', '.') }})
-                                    </span>
-
-                                    <span>
-                                        Rp{{ number_format($d->subtotal, 0, ',', '.') }}
-                                    </span>
-                                </div>
-
-                            @endforeach
-
-                            <div>
-                                <span>Subtotal pesanan</span>
-
-                                <span>
-                                    Rp{{ number_format($p->total_harga, 0, ',', '.') }}
-                                </span>
-                            </div>
-
-                            <div>
-                                <span>Ongkos kirim</span>
-
-                                <span>
-                                    {{ $ongkir > 0
-                                        ? 'Rp'.number_format($ongkir, 0, ',', '.')
-                                        : 'Gratis' }}
-                                </span>
-                            </div>
-
-                            <div class="total">
-                                <span>Total pembayaran</span>
-
-                                <span>
-                                    Rp{{ number_format($total, 0, ',', '.') }}
-                                </span>
-                            </div>
-
-                        </div>
-
-                        @if ($kirim)
-                            <p class="alamat-detail">
-                                <strong>Alamat tujuan:</strong>
-                                <br>
-                                {!! nl2br(e($kirim->alamat_tujuan)) !!}
-                            </p>
-                        @endif
-
-                        @if ($p->catatan)
-                            <p class="alamat-detail">
-                                <strong>Catatan:</strong>
-                                {{ $p->catatan }}
-                            </p>
-                        @endif
-
-                    </details>
-
-                </article>
-
-            @empty
-
-                <div class="kosong-pesanan">
-
-                    <svg viewBox="0 0 24 24"
-                         width="44"
-                         height="44"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.5">
-
-                        <path d="M3 7l9-4 9 4-9 4-9-4z"/>
-                        <path d="M3 7v10l9 4 9-4V7"/>
-                        <path d="M12 11v10"/>
-
-                    </svg>
-
-                    <p>Tidak ada Pesanan</p>
-
                 </div>
 
-            @endforelse
+                <div class="ak-kaki">
+                    <div>
+                        @if ($kirim)
+                            <svg class="ak-ikon-truk" viewBox="0 0 24 24"><path d="M2 6h11v9H2zM13 9h5l3 3v3h-8z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>
+                            @if ($kirim->metode_pengiriman === 'Ekspedisi')
+                                Kurir: <strong>{{ $kirim->nama_ekspedisi ?? 'Menunggu diproses admin' }}</strong>
+                                @if ($kirim->no_resi) &ndash; Resi: <code>{{ $kirim->no_resi }}</code> @endif
+                            @else
+                                Pengiriman: <strong>Antar Langsung</strong>
+                            @endif
+                        @endif
+                        <span class="ak-status">Status: {{ $p->status_pesanan }}@if ($bayar) &middot; Pembayaran: {{ $bayar->status_pembayaran }}@endif</span>
+                    </div>
 
-        </div>
+                    <div class="ak-cek">
+                        @if ($p->status_pesanan === 'Selesai')
+                            <span class="ak-putih hijau">Pesanan Selesai</span>
+                        @elseif ($p->status_pesanan === 'Dibatalkan')
+                            <span class="ak-putih merah">Pesanan Dibatalkan</span>
+                        @elseif ($kirim && $kirim->no_resi)
+                            <span>Cek Pengirimanmu disini</span>
+                            <a href="{{ config('kopigentala.cek_resi_url') }}" target="_blank" rel="noopener" class="ak-putih">CekResi.com</a>
+                        @elseif ($bayar && $bayar->status_pembayaran === 'Menunggu Pembayaran')
+                            <a href="{{ route('pembayaran.tampil', $p) }}" class="ak-putih">Bayar Sekarang</a>
+                        @endif
+                    </div>
+                </div>
+
+                <details class="ak-detail">
+                    <summary>Lihat detail pesanan</summary>
+                    <div class="ak-rincian">
+                        @foreach ($p->detail as $d)
+                            <div>
+                                <span>{{ $d->produk->nama_produk }} ({{ $d->jumlah }} &times; Rp {{ number_format($d->harga_satuan, 0, ',', '.') }})</span>
+                                <span>Rp {{ number_format($d->subtotal, 0, ',', '.') }}</span>
+                            </div>
+                        @endforeach
+                        <div><span>Subtotal pesanan</span><span>Rp {{ number_format($p->total_harga, 0, ',', '.') }}</span></div>
+                        <div><span>Ongkos kirim</span><span>{{ $ongkir > 0 ? 'Rp '.number_format($ongkir, 0, ',', '.') : 'Gratis' }}</span></div>
+                        <div class="ak-rincian-total"><span>Total pembayaran</span><span>Rp {{ number_format($total, 0, ',', '.') }}</span></div>
+                    </div>
+                    @if ($kirim)
+                        <p class="ak-alamat"><strong>Alamat tujuan:</strong><br>{!! nl2br(e($kirim->alamat_tujuan)) !!}</p>
+                    @endif
+                    @if ($p->catatan)
+                        <p class="ak-alamat"><strong>Catatan:</strong> {{ $p->catatan }}</p>
+                    @endif
+                </details>
+            </article>
+        @empty
+            <div class="ak-kosong">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 4L6 13v22l18 9 18-9V13L24 4z" fill="#111"/>
+                    <path d="M6 13l18 9 18-9M24 22v22" stroke="#f8f5f3" stroke-width="2.5" fill="none"/>
+                </svg>
+                <p>Tidak ada Pesanan</p>
+            </div>
+        @endforelse
     </div>
 </section>
 @endsection
