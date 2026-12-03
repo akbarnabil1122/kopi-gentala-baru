@@ -24,6 +24,7 @@ class AkunController extends Controller
      */
     public function index(Request $request)
     {
+        \App\Services\PembatalanPesanan::jalankan();
         // Menentukan tab yang sedang dibuka.
         $tab = $request->query('tab') === 'riwayat'
             ? 'riwayat'
