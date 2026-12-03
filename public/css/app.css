@@ -459,3 +459,21 @@ a.ak-putih:hover { background: #f6f1ec; }
   .ak-foto { width: 70px; height: 70px; }
   .ak-total { grid-column: 1 / -1; border-left: 0; padding-left: 0; text-align: left; }
 }
+
+/* ===== Desain Figma: Login dan Daftar ===== */
+body.auth { background: linear-gradient(rgba(20, 14, 11, .66), rgba(20, 14, 11, .66)), url('../images/hero.jpg') center / cover fixed; }
+.au-latar { min-height: 76vh; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+.au-kartu { width: 100%; max-width: 470px; background: #fff; border-radius: 10px; padding: 30px 32px 34px; font-family: 'Inter', sans-serif; color: #111; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.au-kepala { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.au-kepala h1 { font: 700 1.6rem 'Inter', sans-serif; color: #111; }
+.au-tutup svg { width: 22px; height: 22px; stroke: #111; fill: none; display: block; }
+.au-form input { display: block; width: 100%; border: 1px solid #111; border-radius: 6px; padding: 13px 12px; font: 400 .95rem 'Inter', sans-serif; margin-bottom: 16px; background: #fff; color: #111; }
+.au-form input::placeholder { color: #222; opacity: 1; }
+.au-form input:focus { outline: 2px solid var(--pasir); }
+.au-form .galat { margin-bottom: 14px; }
+.au-form .galat-kecil { display: block; margin: -10px 0 12px; }
+.au-lanjut { display: block; width: 100%; border: 0; border-radius: 999px; padding: 14px; margin-top: 24px; font: 700 1.1rem 'Inter', sans-serif; color: #fff; background: #bdbdbd; cursor: not-allowed; }
+.au-lanjut.aktif { background: var(--cokelat-tua); cursor: pointer; }
+.au-lanjut.aktif:hover { background: var(--cokelat); }
+.au-alt { text-align: center; margin-top: 26px; font-size: .98rem; }
+.au-alt a { color: #111; }
