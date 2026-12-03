@@ -132,8 +132,18 @@ class CheckoutController extends Controller
 
             Keranjang::where('id_pelanggan', $pelanggan->id_pelanggan)->delete();
 
+            $perbarui = [];
+
             if (trim((string) $pelanggan->alamat) === '') {
-                $pelanggan->update(['alamat' => $alamatLengkap]);
+                $perbarui['alamat'] = $alamatLengkap;
+            }
+
+            if (trim((string) $pelanggan->no_telepon) === '') {
+                $perbarui['no_telepon'] = $data['no_telepon'];
+            }
+
+            if ($perbarui) {
+                $pelanggan->update($perbarui);
             }
 
             return $pesanan;

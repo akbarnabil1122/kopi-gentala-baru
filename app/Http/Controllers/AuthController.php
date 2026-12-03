@@ -24,7 +24,7 @@ class AuthController extends Controller
 
         $pelanggan = Pelanggan::create([
             'nama_pelanggan' => $data['nama_pelanggan'],
-            'no_telepon' => $data['no_telepon'],
+            'no_telepon' => '', // diisi saat checkout
             'email' => $data['email'],
             'password_hash' => $data['password'], // di-hash otomatis oleh cast pada model
             'alamat' => '', // diisi saat checkout
