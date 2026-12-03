@@ -477,3 +477,15 @@ body.auth { background: linear-gradient(rgba(20, 14, 11, .66), rgba(20, 14, 11, 
 .au-lanjut.aktif:hover { background: var(--cokelat); }
 .au-alt { text-align: center; margin-top: 26px; font-size: .98rem; }
 .au-alt a { color: #111; }
+
+/* ===== Peta Google Maps dan batas pembayaran ===== */
+.br-peta-kotak iframe { display: block; width: 100%; height: clamp(260px, 34vw, 460px); border: 0; border-radius: 10px; background: #e8e0d8; }
+.br-peta-buka { display: block; width: max-content; margin: 14px auto 0; background: var(--krem); color: var(--cokelat-tua); border-radius: 999px; padding: 9px 28px; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.05rem; }
+.br-peta-buka:hover { background: var(--pasir); }
+.batas-bayar { background: var(--krem); border-left: 4px solid var(--cokelat); border-radius: 4px; padding: 14px 16px; margin-bottom: 18px; color: var(--cokelat-tua); font-size: .95rem; }
+.batas-bayar strong { color: var(--cokelat); }
+.ak-batas { color: #a86100 !important; }
+.pb-batal { text-align: center; }
+.pb-batal h2 { margin-bottom: 10px; }
+.pb-batal p { margin-bottom: 10px; }
+.pb-batal .aksi { justify-content: center; margin-top: 16px; }

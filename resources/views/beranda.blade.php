@@ -126,7 +126,8 @@
 
 <section class="br-alamat-band">
     <div class="br-peta-kotak">
-        <img src="{{ asset('images/peta.jpg') }}" alt="Lokasi Kopi Gentala">
+        <iframe src="{{ config('kopigentala.peta_embed') }}" title="Lokasi Kopi Gentala di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a href="{{ config('kopigentala.peta_url') }}" target="_blank" rel="noopener" class="br-peta-buka">Buka di Google Maps</a>
         @if (config('kopigentala.alamat'))
             <p>{{ config('kopigentala.alamat') }}</p>
         @endif

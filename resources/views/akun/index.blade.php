@@ -81,6 +81,11 @@
                             @endif
                         @endif
                         <span class="ak-status">Status: {{ $p->status_pesanan }}@if ($bayar) &middot; Pembayaran: {{ $bayar->status_pembayaran }}@endif</span>
+                        @if ($bayar && $bayar->status_pembayaran === 'Menunggu Pembayaran' && $p->status_pesanan === 'Pesanan Masuk')
+                            <span class="ak-status ak-batas">Bayar sebelum {{ $p->tanggal_pesanan->copy()->addMinutes((int) config('kopigentala.batas_bayar_menit', 30))->format('H:i') }} atau pesanan dibatalkan otomatis</span>
+                        @elseif ($p->status_pesanan === 'Dibatalkan' && $bayar && $bayar->status_pembayaran === 'Gagal')
+                            <span class="ak-status ak-batas">Dibatalkan karena pembayaran tidak diselesaikan dalam {{ config('kopigentala.batas_bayar_menit', 30) }} menit</span>
+                        @endif
                     </div>
 
                     <div class="ak-cek">

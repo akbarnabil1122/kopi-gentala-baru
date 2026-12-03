@@ -14,6 +14,35 @@
     <div class="container isi-sempit">
         <h2 class="judul">Pesanan #{{ $pesanan->id_pesanan }} Berhasil Dibuat</h2>
 
+        @if ($bayar->status_pembayaran === 'Menunggu Pembayaran' && $pesanan->status_pesanan === 'Pesanan Masuk')
+            @php
+                $menitBatas = (int) config('kopigentala.batas_bayar_menit', 30);
+                $batasBayar = $pesanan->tanggal_pesanan->copy()->addMinutes($menitBatas);
+                $sisaDetik = max(0, (int) now()->diffInSeconds($batasBayar, false));
+            @endphp
+            <div class="batas-bayar" id="batas-bayar" data-sisa="{{ $sisaDetik }}">
+                Selesaikan pembayaran sebelum <strong>{{ $batasBayar->format('H:i') }}</strong> (sisa waktu <strong id="sisa-waktu">--:--</strong>). Pesanan dibatalkan otomatis jika belum dibayar dalam {{ $menitBatas }} menit.
+            </div>
+            <script>
+                (function () {
+                    const kotak = document.getElementById('batas-bayar');
+                    const teks = document.getElementById('sisa-waktu');
+                    let sisa = parseInt(kotak.dataset.sisa, 10);
+                    const tampil = () => {
+                        const m = String(Math.floor(sisa / 60)).padStart(2, '0');
+                        const d = String(sisa % 60).padStart(2, '0');
+                        teks.textContent = m + ':' + d;
+                    };
+                    tampil();
+                    const waktu = setInterval(() => {
+                        sisa -= 1;
+                        if (sisa <= 0) { clearInterval(waktu); location.reload(); return; }
+                        tampil();
+                    }, 1000);
+                })();
+            </script>
+        @endif
+
         <div class="panel">
             <p>Status pembayaran: <strong>{{ $bayar->status_pembayaran }}</strong></p>
 
