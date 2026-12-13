@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,12 +10,12 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
         }
 
         body {
             background: #fff;
             color: #111;
+            font-family: Arial, sans-serif;
         }
 
         .layout {
@@ -25,70 +24,67 @@
         }
 
         /* SIDEBAR */
-
         .sidebar {
-            width: 235px;
-            background: #fff;
-            box-shadow: 5px 0 25px rgba(0,0,0,.06);
-            display: flex;
-            flex-direction: column;
-            padding: 30px 22px;
             position: fixed;
             inset: 0 auto 0 0;
-            z-index: 10;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+            min-height: 100vh;
+            padding: 30px 28px 24px;
+            background: #fff;
+            box-shadow: 5px 0 25px rgba(0,0,0,.06);
+            transition: width .25s ease, transform .25s ease;
         }
-
         .brand {
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin-bottom: 45px;
+            gap: 10px;
+            min-height: 52px;
+            margin-bottom: 56px;
             white-space: nowrap;
+            overflow: hidden;
         }
-
         .brand-logo {
-            width: 42px;
-            height: 42px;
+            display: grid;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            border: 4px double #c4a77d;
             border-radius: 50%;
             background: #24170f;
-            border: 4px double #c4a77d;
             color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Georgia, serif;
-            font-size: 18px;
+            font: bold 21px Georgia, serif;
         }
-
         .brand-name {
-            font-family: Georgia, serif;
-            font-size: 23px;
-            font-weight: bold;
             color: #503e36;
+            font: bold 25px Georgia, serif;
         }
-
         .sidebar-menu {
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 30px;
         }
-
         .menu-link {
-            display: block;
-            padding: 13px 15px;
-            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 13px 18px;
+            border-radius: 10px;
             color: #503e36;
-            text-decoration: none;
+            font: bold 18px Georgia, serif;
             text-align: center;
-            font-family: Georgia, serif;
-            font-size: 17px;
-            font-weight: bold;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, box-shadow .2s ease;
         }
 
         .menu-link:hover,
         .menu-link.active {
             background: #503e36;
-            color: white;
+            color: #fff;
             box-shadow: 0 5px 18px rgba(80,62,54,.22);
         }
 
@@ -111,42 +107,43 @@
         }
 
         /* KONTEN UTAMA */
-
         .main-content {
-            margin-left: 235px;
-            width: calc(100% - 235px);
-            padding: 30px;
+            width: calc(100% - 300px);
+            min-height: 100vh;
+            margin-left: 300px;
+            padding: 30px 38px 48px;
+            transition: width .25s ease, margin-left .25s ease;
         }
-
         .topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 42px;
+            min-height: 42px;
+            margin-bottom: 38px;
         }
-
         .topbar-left {
             display: flex;
             align-items: center;
             gap: 28px;
         }
-
         .menu-toggle {
-            background: none;
-            border: none;
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border: 0;
+            background: transparent;
+            color: #222;
             cursor: pointer;
         }
-
         .menu-toggle svg {
-            width: 29px;
-            height: 29px;
+            width: 30px;
+            height: 30px;
         }
-
         .page-title {
-            font-family: Georgia, serif;
-            font-size: 30px;
-            font-weight: normal;
             color: #000;
+            font: 30px Georgia, serif;
+            font-weight: normal;
         }
 
         .admin-profile {
@@ -154,24 +151,17 @@
             align-items: center;
             gap: 12px;
         }
-
         .admin-avatar {
-            width: 43px;
-            height: 43px;
+            display: grid;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            overflow: hidden;
             border-radius: 50%;
             background: #e9e4df;
             color: #503e36;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             font-weight: bold;
-            overflow: hidden;
-        }
-
-        .admin-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
         }
 
         .admin-info strong {
@@ -185,8 +175,7 @@
             color: #333;
         }
 
-        /* BANNER DAFTAR PESANAN */
-
+        /* BANNER PESANAN */
         .page-banner {
             min-height: 128px;
             display: flex;
@@ -234,7 +223,6 @@
         }
 
         /* INFORMASI PEMBAYARAN */
-
         .payment-info {
             min-height: 129px;
             border: 1px solid #b9b5b3;
@@ -268,10 +256,9 @@
         }
 
         /* TABEL PESANAN */
-
         .table-card {
             min-height: 575px;
-            padding: 30px;
+            padding: 30px 35px 42px;
             background: #fff;
             border-radius: 25px;
             box-shadow: 0 5px 25px rgba(0,0,0,.09);
@@ -313,12 +300,13 @@
 
         .filter-form {
             width: 178px;
+            position: relative;
         }
 
         .filter-select {
             width: 100%;
             height: 40px;
-            padding: 0 13px;
+            padding: 0 13px 0 40px;
             border: none;
             border-radius: 9px;
             color: #999;
@@ -328,6 +316,16 @@
             cursor: pointer;
         }
 
+        .filter-icon {
+            position: absolute;
+            left: 13px;
+            top: 11px;
+            width: 17px;
+            height: 17px;
+            color: #999;
+            pointer-events: none;
+        }
+
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -335,7 +333,7 @@
 
         table {
             width: 100%;
-            min-width: 1050px;
+            min-width: 1100px;
             border-collapse: collapse;
             color: #111;
         }
@@ -363,8 +361,24 @@
             font-size: 14px;
         }
 
+        /* DROPDOWN STATUS */
         .status-form {
             width: 100%;
+        }
+
+        .status-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .status-icon {
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            color: #aaa;
+            pointer-events: none;
         }
 
         .status-select {
@@ -376,11 +390,58 @@
             background: #f2f0f0;
             color: #888;
             font-size: 11px;
-            padding: 0 10px;
+            padding: 0 8px 0 30px;
             cursor: pointer;
-            text-align: center;
         }
 
+        /* TOMBOL WHATSAPP */
+        .wa-button {
+            width: 100%;
+            min-width: 125px;
+            height: 33px;
+            border: 1px solid #999;
+            border-radius: 7px;
+            background: #fff;
+            color: #111;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1px;
+            transition: .2s;
+        }
+
+        .wa-button:hover {
+            background: #f2faf3;
+            border-color: #35a853;
+        }
+
+        .wa-button-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 10px;
+        }
+
+        .wa-button svg {
+            width: 12px;
+            height: 12px;
+            color: #25a45a;
+        }
+
+        .wa-number {
+            font-size: 7px;
+            color: #999;
+        }
+
+        .wa-disabled {
+            color: #aaa;
+            font-size: 11px;
+        }
+
+        /* NOMOR RESI */
         .resi-input {
             width: 100%;
             height: 32px;
@@ -395,32 +456,116 @@
             border-color: #503e36;
         }
 
-        .delete-button {
-            border: none;
-            background: transparent;
-            color: #f12c0c;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .delete-button svg {
-            width: 22px;
-            height: 22px;
-        }
-
         .empty-data {
             padding: 35px;
             color: #999;
         }
 
+        /* PAGINATION CUSTOM */
         .pagination {
-            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px 20px;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid #eee;
+            font-family: Arial, sans-serif;
+        }
+
+        .pagination-info {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .pagination-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pagination-link,
+        .pagination-current,
+        .pagination-disabled {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 11px;
+            border: 1px solid #e3dfdc;
+            border-radius: 8px;
+            background: #fff;
+            color: #503e36;
+            font-size: 13px;
+            line-height: 1;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+
+        .pagination-link:hover {
+            border-color: #503e36;
+            background: #f7f3f1;
+            color: #503e36;
+        }
+
+        .pagination-current {
+            border-color: #503e36;
+            background: #503e36;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-disabled {
+            background: #f8f7f6;
+            color: #b8b1ad;
+            cursor: not-allowed;
+        }
+
+        .pagination-ellipsis {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 26px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .pagination-link svg,
+        .pagination-disabled svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .pagination {
+                justify-content: center;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .pagination-info {
+                text-align: center;
+            }
+
+            .pagination-nav {
+                justify-content: center;
+            }
+
+            .pagination-link,
+            .pagination-current,
+            .pagination-disabled {
+                min-width: 34px;
+                height: 34px;
+                padding: 0 9px;
+            }
         }
 
         /* NOTIFIKASI */
-
         .alert {
             padding: 12px 16px;
             border-radius: 8px;
@@ -438,76 +583,113 @@
             color: #991b1b;
         }
 
-        /* RESPONSIVE */
+        /* SIDEBAR MODE RINGKAS - sama dengan Beranda dan Produk */
+        .layout.sidebar-collapsed .sidebar {
+            width: 92px;
+            padding-right: 14px;
+            padding-left: 14px;
+        }
 
-        @media (max-width: 1100px) {
-            .main-content {
-                padding: 25px 20px;
-            }
+        .layout.sidebar-collapsed .brand {
+            justify-content: center;
+        }
 
-            .table-toolbar {
-                margin-bottom: 45px;
+        .layout.sidebar-collapsed .brand-name,
+        .layout.sidebar-collapsed .menu-link span {
+            display: none;
+        }
+
+        .layout.sidebar-collapsed .menu-link {
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+
+        .layout.sidebar-collapsed .main-content {
+            width: calc(100% - 92px);
+            margin-left: 92px;
+        }
+
+        /* RESPONSIVE - kerangka sama dengan Beranda dan Produk */
+        @media (max-width: 1350px) {
+            .banner-description,
+            .payment-description {
+                font-size: 17px;
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .sidebar {
-                width: 75px;
-                padding: 22px 8px;
-            }
-
-            .brand {
-                justify-content: center;
-            }
-
-            .brand-name {
-                display: none;
-            }
-
-            .menu-link {
-                font-size: 12px;
-                padding: 12px 4px;
+                width: 245px;
+                padding-right: 20px;
+                padding-left: 20px;
             }
 
             .main-content {
-                margin-left: 75px;
-                width: calc(100% - 75px);
-                padding: 20px 15px;
+                width: calc(100% - 245px);
+                margin-left: 245px;
+                padding-right: 24px;
+                padding-left: 24px;
+            }
+
+            .brand-name {
+                font-size: 21px;
             }
 
             .page-banner {
                 align-items: flex-start;
-                flex-direction: column;
             }
 
-            .new-order-badge {
-                align-self: flex-end;
+            .banner-description,
+            .payment-description {
+                font-size: 17px;
             }
 
             .table-card {
-                padding: 25px 15px;
+                padding: 28px 24px;
             }
 
-            .table-toolbar {
-                margin-bottom: 35px;
-            }
-
-            .search-box {
-                width: 65%;
-            }
-
-            .filter-form {
-                width: 32%;
-            }
-
-            .payment-description {
-                font-size: 15px;
+            .layout.sidebar-collapsed .main-content {
+                width: calc(100% - 92px);
+                margin-left: 92px;
             }
         }
 
-        @media (max-width: 480px) {
-            .admin-info {
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 78px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                margin-bottom: 42px;
+            }
+
+            .brand-name,
+            .menu-link span {
                 display: none;
+            }
+
+            .brand-logo {
+                flex-basis: 46px;
+                width: 46px;
+                height: 46px;
+            }
+
+            .menu-link {
+                padding: 12px 5px;
+                font-size: 14px;
+            }
+
+            .main-content {
+                width: calc(100% - 78px);
+                margin-left: 78px;
+                padding: 20px 14px 32px;
+            }
+
+            .topbar {
+                gap: 12px;
+                margin-bottom: 25px;
             }
 
             .topbar-left {
@@ -515,7 +697,28 @@
             }
 
             .page-title {
-                font-size: 24px;
+                font-size: 23px;
+            }
+
+            .admin-info {
+                display: none;
+            }
+
+            .admin-avatar {
+                flex-basis: 38px;
+                width: 38px;
+                height: 38px;
+            }
+
+            .page-banner {
+                flex-direction: column;
+                gap: 16px;
+                margin-bottom: 18px;
+                padding: 20px;
+            }
+
+            .new-order-badge {
+                align-self: flex-end;
             }
 
             .banner-title,
@@ -523,20 +726,38 @@
                 font-size: 20px;
             }
 
-            .banner-description {
+            .banner-description,
+            .payment-description {
                 font-size: 15px;
+            }
+
+            .payment-info {
+                padding: 16px;
+            }
+
+            .table-card {
+                padding: 22px 14px;
+                border-radius: 20px;
             }
 
             .table-toolbar {
                 flex-direction: column;
                 align-items: stretch;
+                gap: 12px;
+                margin-bottom: 35px;
             }
 
             .search-box,
             .filter-form {
                 width: 100%;
             }
+
+            .layout.sidebar-collapsed .main-content {
+                width: calc(100% - 78px);
+                margin-left: 78px;
+            }
         }
+
     </style>
 </head>
 
@@ -545,7 +766,6 @@
 <div class="layout">
 
     <!-- SIDEBAR -->
-
     <aside class="sidebar">
 
         <div class="brand">
@@ -556,15 +776,15 @@
         <nav class="sidebar-menu">
 
             <a href="{{ route('admin.dashboard') }}" class="menu-link">
-                Beranda
+                <span>Beranda</span>
             </a>
 
             <a href="{{ route('admin.produk.index') }}" class="menu-link">
-                Produk
+                <span>Produk</span>
             </a>
 
             <a href="{{ route('admin.pesanan.index') }}" class="menu-link active">
-                Pesanan
+                <span>Pesanan</span>
             </a>
 
         </nav>
@@ -587,16 +807,14 @@
     </aside>
 
     <!-- KONTEN UTAMA -->
-
     <main class="main-content">
 
         <!-- HEADER -->
-
         <header class="topbar">
 
             <div class="topbar-left">
 
-                <button class="menu-toggle" type="button">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Tampilkan atau sembunyikan sidebar">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round">
@@ -629,7 +847,6 @@
         </header>
 
         <!-- NOTIFIKASI -->
-
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -643,11 +860,9 @@
         @endif
 
         <!-- BANNER DAFTAR PESANAN -->
-
         <section class="page-banner">
 
             <div>
-
                 <h2 class="banner-title">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="2.3"
@@ -662,7 +877,6 @@
                 <p class="banner-description">
                     Kelola pesanan pelanggan Kopi Gentala.
                 </p>
-
             </div>
 
             <div class="new-order-badge">
@@ -672,7 +886,6 @@
         </section>
 
         <!-- INFORMASI PEMBAYARAN -->
-
         <section class="payment-info">
 
             <h2 class="payment-title">
@@ -684,24 +897,22 @@
                     <path d="m8.5 12 2.3 2.3 4.7-5"/>
                 </svg>
 
-                Informasi Pembayaran
+                Status Pembayaran Terverifikasi
             </h2>
 
             <p class="payment-description">
-                Admin melakukan pengecekan pembayaran pelanggan melalui WhatsApp
-                sebelum pesanan diproses.
+                Admin melakukan verifikasi pembayaran pelanggan melalui QRIS
+                atau transfer bank sebelum pesanan diproses.
             </p>
 
         </section>
 
         <!-- TABEL PESANAN -->
-
         <section class="table-card">
 
             <div class="table-toolbar">
 
                 <!-- PENCARIAN -->
-
                 <form action="{{ route('admin.pesanan.index') }}"
                       method="GET"
                       class="search-box">
@@ -728,7 +939,6 @@
                 </form>
 
                 <!-- FILTER STATUS -->
-
                 <form action="{{ route('admin.pesanan.index') }}"
                       method="GET"
                       class="filter-form">
@@ -738,46 +948,33 @@
                                value="{{ request('search') }}">
                     @endif
 
+                    <svg class="filter-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M4 4h16l-6.5 7.5v6l-3 2v-8L4 4z"/>
+                    </svg>
+
                     <select name="status"
                             class="filter-select"
                             onchange="this.form.submit()">
 
                         <option value="">Status Pemesanan</option>
 
-                        <option value="Pesanan Masuk"
-                            {{ request('status') === 'Pesanan Masuk' ? 'selected' : '' }}>
-                            Pesanan Masuk
-                        </option>
-
-                        <option value="Diproses"
-                            {{ request('status') === 'Diproses' ? 'selected' : '' }}>
-                            Diproses
-                        </option>
-
-                        <option value="Dikemas"
-                            {{ request('status') === 'Dikemas' ? 'selected' : '' }}>
-                            Dikemas
-                        </option>
-
-                        <option value="Dikirim"
-                            {{ request('status') === 'Dikirim' ? 'selected' : '' }}>
-                            Dikirim
-                        </option>
-
-                        <option value="Diantar"
-                            {{ request('status') === 'Diantar' ? 'selected' : '' }}>
-                            Diantar
-                        </option>
-
-                        <option value="Selesai"
-                            {{ request('status') === 'Selesai' ? 'selected' : '' }}>
-                            Selesai
-                        </option>
-
-                        <option value="Dibatalkan"
-                            {{ request('status') === 'Dibatalkan' ? 'selected' : '' }}>
-                            Dibatalkan
-                        </option>
+                        @foreach([
+                            'Pesanan Masuk',
+                            'Diproses',
+                            'Dikemas',
+                            'Dikirim',
+                            'Diantar',
+                            'Selesai',
+                            'Dibatalkan'
+                        ] as $status)
+                            <option value="{{ $status }}"
+                                {{ request('status') === $status ? 'selected' : '' }}>
+                                {{ $status }}
+                            </option>
+                        @endforeach
 
                     </select>
 
@@ -786,7 +983,6 @@
             </div>
 
             <!-- ISI TABEL -->
-
             <div class="table-wrapper">
 
                 <table>
@@ -807,44 +1003,62 @@
 
                         @forelse($pesanan as $item)
 
+                            @php
+                                $nomorWa = preg_replace(
+                                    '/\D+/',
+                                    '',
+                                    $item->pelanggan->no_telepon ?? ''
+                                );
+
+                                if (str_starts_with($nomorWa, '0')) {
+                                    $nomorWa = '62' . substr($nomorWa, 1);
+                                } elseif (str_starts_with($nomorWa, '8')) {
+                                    $nomorWa = '62' . $nomorWa;
+                                }
+                            @endphp
+
                             <tr>
 
                                 <!-- ID PESANAN -->
-
                                 <td>
                                     PSN-{{ str_pad($item->id_pesanan, 3, '0', STR_PAD_LEFT) }}
                                 </td>
 
                                 <!-- ID PELANGGAN -->
-
                                 <td>
                                     PLG-{{ str_pad($item->id_pelanggan, 3, '0', STR_PAD_LEFT) }}
                                 </td>
 
                                 <!-- PRODUK -->
-
                                 <td>
                                     <div class="product-name">
-
                                         @foreach($item->detail as $detail)
-
                                             <div>
                                                 {{ $detail->produk->nama_produk ?? 'Produk tidak tersedia' }}
                                             </div>
-
                                         @endforeach
-
                                     </div>
                                 </td>
 
                                 <!-- TOTAL PEMBAYARAN -->
-
                                 <td>
-                                    Rp{{ number_format($item->total_harga, 0, ',', '.') }}
+                                    Rp{{ number_format($item->pembayaran->jumlah_bayar ?? $item->total_harga, 0, ',', '.') }}
+
+                @if($item->pembayaran?->status_pembayaran === 'Sudah Dibayar')
+                    <div><small>Sudah Dibayar</small></div>
+                @elseif($item->pembayaran?->status_pembayaran === 'Menunggu Pembayaran' && $item->status_pesanan !== 'Dibatalkan')
+                    <form action="{{ route('admin.pesanan.verifikasi', $item->id_pesanan) }}" method="POST"
+                          onsubmit="return confirm('Dana sudah masuk sesuai nominal?')">
+                        @csrf
+                        @method('PUT')
+                        <button type="submit">Verifikasi Bayar</button>
+                    </form>
+                @else
+                    <div><small>{{ $item->pembayaran->status_pembayaran ?? '-' }}</small></div>
+                @endif
                                 </td>
 
                                 <!-- STATUS -->
-
                                 <td>
 
                                     <form
@@ -852,7 +1066,6 @@
                                         method="POST"
                                         class="status-form"
                                     >
-
                                         @csrf
                                         @method('PUT')
 
@@ -862,82 +1075,86 @@
 
                                         <input type="hidden"
                                                name="no_resi"
-                                               value="{{ $item->pengiriman->no_resi ?? '' }}"
-                                               class="resi-hidden">
+                                               value="{{ $item->pengiriman->no_resi ?? '' }}">
 
-                                        <select
-                                            name="status_pesanan"
-                                            class="status-select"
-                                            onchange="this.form.submit()"
-                                        >
+                                        <div class="status-wrapper">
 
-                                            <option value="Pesanan Masuk"
-                                                {{ $item->status_pesanan === 'Pesanan Masuk' ? 'selected' : '' }}>
-                                                Pesanan Masuk
-                                            </option>
+                                            <svg class="status-icon"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="1.8"
+                                                 stroke-linecap="round"
+                                                 stroke-linejoin="round">
+                                                <path d="M4 4h16l-6.5 7.5v6l-3 2v-8L4 4z"/>
+                                            </svg>
 
-                                            <option value="Diproses"
-                                                {{ $item->status_pesanan === 'Diproses' ? 'selected' : '' }}>
-                                                Diproses
-                                            </option>
+                                            <select
+                                                name="status_pesanan"
+                                                class="status-select"
+                                                onchange="this.form.submit()"
+                                            >
 
-                                            <option value="Dikemas"
-                                                {{ $item->status_pesanan === 'Dikemas' ? 'selected' : '' }}>
-                                                Dikemas
-                                            </option>
+                                                @foreach([
+                                                    'Pesanan Masuk',
+                                                    'Diproses',
+                                                    'Dikemas',
+                                                    'Dikirim',
+                                                    'Diantar',
+                                                    'Selesai',
+                                                    'Dibatalkan'
+                                                ] as $status)
+                                                    <option value="{{ $status }}"
+                                                        {{ $item->status_pesanan === $status ? 'selected' : '' }}>
+                                                        {{ $status }}
+                                                    </option>
+                                                @endforeach
 
-                                            <option value="Dikirim"
-                                                {{ $item->status_pesanan === 'Dikirim' ? 'selected' : '' }}>
-                                                Dikirim
-                                            </option>
+                                            </select>
 
-                                            <option value="Diantar"
-                                                {{ $item->status_pesanan === 'Diantar' ? 'selected' : '' }}>
-                                                Diantar
-                                            </option>
-
-                                            <option value="Selesai"
-                                                {{ $item->status_pesanan === 'Selesai' ? 'selected' : '' }}>
-                                                Selesai
-                                            </option>
-
-                                            <option value="Dibatalkan"
-                                                {{ $item->status_pesanan === 'Dibatalkan' ? 'selected' : '' }}>
-                                                Dibatalkan
-                                            </option>
-
-                                        </select>
+                                        </div>
 
                                     </form>
 
                                 </td>
 
-                                <!-- AKSI -->
-
+                                <!-- AKSI WHATSAPP -->
                                 <td>
 
-                                    <button type="button"
-                                            class="delete-button"
-                                            title="Hapus pesanan"
-                                            onclick="alert('Fitur hapus pesanan belum dihubungkan.')">
+                                    @if($nomorWa)
+                                        <a
+                                            href="https://wa.me/{{ $nomorWa }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="wa-button"
+                                            title="Hubungi pelanggan melalui WhatsApp"
+                                        >
+                                            <span class="wa-button-top">
+                                                <svg viewBox="0 0 24 24"
+                                                     fill="none"
+                                                     stroke="currentColor"
+                                                     stroke-width="1.8"
+                                                     stroke-linecap="round"
+                                                     stroke-linejoin="round">
+                                                    <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+                                                </svg>
 
-                                        <svg viewBox="0 0 24 24" fill="none"
-                                             stroke="currentColor" stroke-width="1.8"
-                                             stroke-linecap="round"
-                                             stroke-linejoin="round">
-                                            <path d="M3 6h18"/>
-                                            <path d="M8 6V4h8v2"/>
-                                            <path d="m19 6-1 14H6L5 6"/>
-                                            <path d="M10 11v5"/>
-                                            <path d="M14 11v5"/>
-                                        </svg>
+                                                Hubungi WA
+                                            </span>
 
-                                    </button>
+                                            <span class="wa-number">
+                                                {{ $item->pelanggan->no_telepon }}
+                                            </span>
+                                        </a>
+                                    @else
+                                        <span class="wa-disabled">
+                                            Nomor tidak tersedia
+                                        </span>
+                                    @endif
 
                                 </td>
 
                                 <!-- NOMOR RESI -->
-
                                 <td>
 
                                     <form
@@ -945,7 +1162,6 @@
                                         method="POST"
                                         class="status-form"
                                     >
-
                                         @csrf
                                         @method('PUT')
 
@@ -989,16 +1205,74 @@
             </div>
 
             <!-- PAGINATION -->
+            @if ($pesanan->hasPages())
+                <div class="pagination">
+                    <div class="pagination-info">
+                        Menampilkan
+                        <strong>{{ $pesanan->firstItem() ?? 0 }}</strong>
+                        sampai
+                        <strong>{{ $pesanan->lastItem() ?? 0 }}</strong>
+                        dari
+                        <strong>{{ $pesanan->total() }}</strong>
+                        pesanan
+                    </div>
 
-            <div class="pagination">
-                {{ $pesanan->links() }}
-            </div>
+                    <nav class="pagination-nav" aria-label="Navigasi halaman pesanan">
+                        {{-- Tombol halaman sebelumnya --}}
+                        @if ($pesanan->onFirstPage())
+                            <span class="pagination-disabled" aria-disabled="true" aria-label="Halaman sebelumnya">
+                                &lsaquo;
+                            </span>
+                        @else
+                            <a class="pagination-link"
+                               href="{{ $pesanan->previousPageUrl() }}"
+                               rel="prev"
+                               aria-label="Halaman sebelumnya">
+                                &lsaquo;
+                            </a>
+                        @endif
+
+                        {{-- Nomor halaman --}}
+                        @foreach ($pesanan->getUrlRange(1, $pesanan->lastPage()) as $page => $url)
+                            @if ($page == $pesanan->currentPage())
+                                <span class="pagination-current" aria-current="page">{{ $page }}</span>
+                            @else
+                                <a class="pagination-link" href="{{ $url }}">{{ $page }}</a>
+                            @endif
+                        @endforeach
+
+                        {{-- Tombol halaman berikutnya --}}
+                        @if ($pesanan->hasMorePages())
+                            <a class="pagination-link"
+                               href="{{ $pesanan->nextPageUrl() }}"
+                               rel="next"
+                               aria-label="Halaman berikutnya">
+                                &rsaquo;
+                            </a>
+                        @else
+                            <span class="pagination-disabled" aria-disabled="true" aria-label="Halaman berikutnya">
+                                &rsaquo;
+                            </span>
+                        @endif
+                    </nav>
+                </div>
+            @endif
 
         </section>
 
     </main>
 
 </div>
+
+<script>
+    // Tombol hamburger untuk mengecilkan atau memperlebar sidebar.
+    const pesananLayout = document.querySelector('.layout');
+    const pesananMenuToggle = document.getElementById('menuToggle');
+
+    pesananMenuToggle.addEventListener('click', function () {
+        pesananLayout.classList.toggle('sidebar-collapsed');
+    });
+</script>
 
 </body>
 </html>

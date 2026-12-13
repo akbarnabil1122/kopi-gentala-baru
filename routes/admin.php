@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,58 +7,67 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProdukController;
 use App\Http\Controllers\AdminPesananController;
 
+// ==========================================
 // LOGIN ADMIN
+// ==========================================
+
 Route::get('/login', [AdminAuthController::class, 'formLogin'])
     ->name('login');
 
 Route::post('/login', [AdminAuthController::class, 'login'])
     ->name('login.submit');
 
+// ==========================================
 // VERIFIKASI MFA
+// ==========================================
+
 Route::post('/verifikasi-mfa', [AdminAuthController::class, 'verifyMFA'])
     ->name('mfa.verify');
 
-// DASHBOARD ADMIN
-Route::get('/dashboard', [AdminDashboardController::class, 'index'])
-    ->middleware('auth:admin')
-    ->name('dashboard');
+// ==========================================
+// HALAMAN ADMIN (WAJIB LOGIN)
+// ==========================================
 
+Route::middleware('auth:admin')->group(function () {
 
-// MANAJEMEN PRODUK ADMIN
-Route::get('/produk', [AdminProdukController::class, 'index'])
-    ->middleware('auth:admin')
-    ->name('produk.index');
+    // DASHBOARD
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+        ->name('dashboard');
 
-Route::post('/produk', [AdminProdukController::class, 'store'])
-    ->middleware('auth:admin')
-    ->name('produk.store');
+    // MANAJEMEN PRODUK
+    Route::get('/produk', [AdminProdukController::class, 'index'])
+        ->name('produk.index');
 
-Route::put('/produk/{produk}', [AdminProdukController::class, 'update'])
-    ->middleware('auth:admin')
-    ->name('produk.update');
+    Route::post('/produk', [AdminProdukController::class, 'store'])
+        ->name('produk.store');
 
-Route::delete('/produk/{produk}', [AdminProdukController::class, 'destroy'])
-    ->middleware('auth:admin')
-    ->name('produk.destroy');
+    Route::put('/produk/{produk}', [AdminProdukController::class, 'update'])
+        ->name('produk.update');
 
-Route::get('/produk/laporan-stok', [AdminProdukController::class, 'exportStok'])
-    ->middleware('auth:admin')
-    ->name('produk.export');
+    Route::delete('/produk/{produk}', [AdminProdukController::class, 'destroy'])
+        ->name('produk.destroy');
 
-// MANAJEMEN PESANAN ADMIN
-Route::get('/pesanan', [AdminPesananController::class, 'index'])
-    ->name('pesanan.index');
+    Route::get('/produk/laporan-stok', [AdminProdukController::class, 'exportStok'])
+        ->name('produk.export');
 
-Route::put('/pesanan/{id}/status', [AdminPesananController::class, 'update'])
-    ->name('pesanan.update-status');
+    // MANAJEMEN PESANAN
+    Route::get('/pesanan', [AdminPesananController::class, 'index'])
+        ->name('pesanan.index');
 
+    Route::put('/pesanan/{id}/status', [AdminPesananController::class, 'update'])
+        ->name('pesanan.update-status');
 
-// LOGOUT ADMIN
-Route::post('/logout', function () {
-    Auth::guard('admin')->logout();
+    Route::put('/pesanan/{id}/verifikasi', [AdminPesananController::class, 'verifikasi'])
+        ->name('pesanan.verifikasi');
 
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
+    // LOGOUT
+    Route::post('/logout', function () {
+        Auth::guard('admin')->logout();
 
-    return redirect()->route('admin.login');
-})->middleware('auth:admin')->name('logout');
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect()->route('admin.login');
+    })->name('logout');
+
+});

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pesanan;
+use App\Models\Produk;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class AdminPesananController extends Controller
 {
@@ -97,6 +99,25 @@ class AdminPesananController extends Controller
 
             $statusBaru = $validated['status_pesanan'];
 
+            // Pesanan batal bersifat final (stoknya sudah dikembalikan).
+            if ($pesanan->status_pesanan === 'Dibatalkan') {
+                throw ValidationException::withMessages([
+                    'status_pesanan' => 'Pesanan yang sudah dibatalkan tidak bisa diubah.',
+                ]);
+            }
+
+            // Pembatalan manual: kembalikan stok dan gagalkan tagihan.
+            if ($statusBaru === 'Dibatalkan') {
+                foreach ($pesanan->detail as $detail) {
+                    Produk::where('id_produk', $detail->id_produk)
+                        ->increment('stok', $detail->jumlah);
+                }
+
+                $pesanan->pembayaran()
+                    ->where('status_pembayaran', 'Menunggu Pembayaran')
+                    ->update(['status_pembayaran' => 'Gagal']);
+            }
+
             // Memperbarui status pesanan.
             $pesanan->update([
                 'status_pesanan' => $statusBaru,
@@ -151,5 +172,42 @@ class AdminPesananController extends Controller
         return redirect()
             ->route('admin.pesanan.index')
             ->with('success', 'Pesanan berhasil diperbarui.');
+    }
+
+    /**
+     * Verifikasi pembayaran QRIS oleh admin (ENT-07).
+     */
+    public function verifikasi($id)
+    {
+        DB::transaction(function () use ($id) {
+            // Urutan kunci sama dengan PembatalanPesanan: pesanan, lalu pembayaran.
+            $pesanan = Pesanan::lockForUpdate()->findOrFail($id);
+            $bayar = $pesanan->pembayaran()->lockForUpdate()->firstOrFail();
+
+            if ($pesanan->status_pesanan === 'Dibatalkan'
+                || $bayar->status_pembayaran !== 'Menunggu Pembayaran') {
+                throw ValidationException::withMessages([
+                    'pembayaran' => 'Pembayaran ini tidak bisa diverifikasi.',
+                ]);
+            }
+
+            $bayar->update([
+                'status_pembayaran' => 'Sudah Dibayar',
+                'waktu_bayar' => now(),
+            ]);
+
+            $data = ['id_admin' => Auth::guard('admin')->id()];
+
+            if ($pesanan->status_pesanan === 'Pesanan Masuk') {
+                $data['status_pesanan'] = 'Diproses';
+                $pesanan->pengiriman()->update(['status_pengiriman' => 'Menunggu Kemas']);
+            }
+
+            $pesanan->update($data);
+        });
+
+        return redirect()
+            ->route('admin.pesanan.index')
+            ->with('success', 'Pembayaran berhasil diverifikasi.');
     }
 }

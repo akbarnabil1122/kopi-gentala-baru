@@ -27,81 +27,95 @@
         /* SIDEBAR */
 
         .sidebar {
-            width: 235px;
-            background: #fff;
-            box-shadow: 5px 0 25px rgba(0,0,0,.06);
-            display: flex;
-            flex-direction: column;
-            padding: 30px 22px;
             position: fixed;
             inset: 0 auto 0 0;
-            z-index: 10;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            width: 300px;
+            min-height: 100vh;
+            padding: 30px 28px 24px;
+            background: #fff;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, .06);
+            transition: width .25s ease, transform .25s ease;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 9px;
-            margin-bottom: 45px;
+            gap: 10px;
+            min-height: 52px;
+            margin-bottom: 56px;
             white-space: nowrap;
+            overflow: hidden;
         }
 
         .brand-logo {
-            width: 42px;
-            height: 42px;
+            display: grid;
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            border: 4px double #c4a77d;
             border-radius: 50%;
             background: #24170f;
-            border: 4px double #c4a77d;
             color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Georgia, serif;
-            font-size: 18px;
+            font: bold 21px Georgia, serif;
         }
 
         .brand-name {
-            font-family: Georgia, serif;
-            font-size: 23px;
-            font-weight: bold;
+            color: #503e36;
+            font: bold 25px Georgia, serif;
         }
 
         .sidebar-menu {
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 30px;
         }
 
         .menu-link {
-            display: block;
-            padding: 13px 15px;
-            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 13px 18px;
+            border-radius: 10px;
             color: #503e36;
-            text-decoration: none;
+            font: bold 18px Georgia, serif;
             text-align: center;
-            font-family: Georgia, serif;
-            font-size: 17px;
-            font-weight: bold;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease, box-shadow .2s ease;
         }
 
         .menu-link:hover,
         .menu-link.active {
             background: #503e36;
-            color: white;
-            box-shadow: 0 5px 18px rgba(80,62,54,.22);
+            color: #fff;
+            box-shadow: 0 5px 18px rgba(80, 62, 54, .25);
         }
 
         .sidebar-logout {
-            margin-top: auto;
             display: flex;
             justify-content: center;
+            margin-top: auto;
         }
 
         .logout-button {
-            background: none;
-            border: none;
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
             color: #503e36;
             cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .logout-button:hover {
+            background: #f8f5f4;
         }
 
         .logout-button svg {
@@ -112,16 +126,19 @@
         /* MAIN */
 
         .main-content {
-            margin-left: 235px;
-            width: calc(100% - 235px);
-            padding: 30px;
+            width: calc(100% - 300px);
+            min-height: 100vh;
+            margin-left: 300px;
+            padding: 30px 38px 48px;
+            transition: width .25s ease, margin-left .25s ease;
         }
 
         .topbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 42px;
+            min-height: 42px;
+            margin-bottom: 38px;
         }
 
         .topbar-left {
@@ -131,14 +148,19 @@
         }
 
         .menu-toggle {
-            background: none;
-            border: none;
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border: 0;
+            background: transparent;
+            color: #222;
             cursor: pointer;
         }
 
         .menu-toggle svg {
-            width: 29px;
-            height: 29px;
+            width: 30px;
+            height: 30px;
         }
 
         .page-title {
@@ -152,6 +174,74 @@
             width: 31px;
             height: 31px;
             color: #666;
+        }
+
+
+        /* PROFIL ADMIN */
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .profile-avatar {
+            display: grid;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: #e9e3df;
+            color: #503e36;
+        }
+
+        .profile-avatar svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .profile-information {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: #111;
+        }
+
+        .profile-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .profile-role {
+            font-size: 12px;
+        }
+
+        /* SIDEBAR MODE RINGKAS */
+        .layout.sidebar-collapsed .sidebar {
+            width: 92px;
+            padding-right: 14px;
+            padding-left: 14px;
+        }
+
+        .layout.sidebar-collapsed .brand {
+            justify-content: center;
+        }
+
+        .layout.sidebar-collapsed .brand-name,
+        .layout.sidebar-collapsed .menu-link span {
+            display: none;
+        }
+
+        .layout.sidebar-collapsed .menu-link {
+            padding-right: 5px;
+            padding-left: 5px;
+        }
+
+        .layout.sidebar-collapsed .main-content {
+            width: calc(100% - 92px);
+            margin-left: 92px;
         }
 
         /* HEADER PRODUK */
@@ -252,12 +342,12 @@
         .statistics {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 36px;
-            margin-bottom: 52px;
+            gap: 40px;
+            margin-bottom: 48px;
         }
 
         .stat-card {
-            min-height: 145px;
+            min-height: 144px;
             background: #f8f5f4;
             border: 1px solid #e9e2df;
             border-radius: 19px;
@@ -296,7 +386,7 @@
 
         .table-card {
             min-height: 515px;
-            padding: 32px 35px;
+            padding: 34px 36px;
             background: #fff;
             border-radius: 25px;
             box-shadow: 0 5px 25px rgba(0,0,0,.1);
@@ -680,39 +770,32 @@
 
         /* RESPONSIVE */
 
-        @media (max-width: 1050px) {
+        @media (max-width: 1350px) {
             .statistics {
-                gap: 18px;
+                gap: 25px;
             }
 
             .banner-description {
-                font-size: 16px;
+                font-size: 17px;
             }
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .sidebar {
-                width: 75px;
-                padding: 22px 8px;
-            }
-
-            .brand {
-                justify-content: center;
-            }
-
-            .brand-name {
-                display: none;
-            }
-
-            .menu-link {
-                font-size: 12px;
-                padding: 12px 4px;
+                width: 245px;
+                padding-right: 20px;
+                padding-left: 20px;
             }
 
             .main-content {
-                margin-left: 75px;
-                width: calc(100% - 75px);
-                padding: 20px 15px;
+                width: calc(100% - 245px);
+                margin-left: 245px;
+                padding-right: 24px;
+                padding-left: 24px;
+            }
+
+            .brand-name {
+                font-size: 21px;
             }
 
             .page-banner {
@@ -725,29 +808,76 @@
                 flex-wrap: wrap;
             }
 
-            .statistics {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
             .table-card {
-                padding: 25px 15px;
+                padding: 28px 24px;
             }
 
-            .table-toolbar {
-                margin-bottom: 25px;
+            .layout.sidebar-collapsed .main-content {
+                width: calc(100% - 92px);
+                margin-left: 92px;
             }
         }
 
-        @media (max-width: 480px) {
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 0;
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 78px;
+                padding: 20px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                margin-bottom: 42px;
+            }
+
+            .brand-name,
+            .menu-link span {
+                display: none;
             }
 
             .brand-logo {
-                width: 40px;
-                height: 40px;
+                flex-basis: 46px;
+                width: 46px;
+                height: 46px;
+            }
+
+            .menu-link {
+                padding: 12px 5px;
+                font-size: 14px;
+            }
+
+            .main-content {
+                width: calc(100% - 78px);
+                margin-left: 78px;
+                padding: 20px 14px 32px;
+            }
+
+            .topbar {
+                gap: 12px;
+                margin-bottom: 25px;
+            }
+
+            .topbar-left {
+                gap: 12px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .profile-information {
+                display: none;
+            }
+
+            .profile-avatar {
+                flex-basis: 38px;
+                width: 38px;
+                height: 38px;
+            }
+
+            .page-banner {
+                gap: 16px;
+                margin-bottom: 28px;
+                padding: 20px;
             }
 
             .banner-title {
@@ -758,15 +888,38 @@
                 font-size: 14px;
             }
 
-            .topbar-left {
-                gap: 12px;
+            .banner-actions {
+                gap: 10px;
             }
 
-            .page-title {
-                font-size: 24px;
+            .statistics {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-bottom: 28px;
+            }
+
+            .stat-card {
+                min-height: 150px;
+            }
+
+            .table-card {
+                padding: 22px 14px;
+                border-radius: 20px;
+            }
+
+            .table-toolbar {
+                margin-bottom: 25px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
             }
         }
-
 
         /* POP-UP BERHASIL */
         .success-overlay {
@@ -970,15 +1123,15 @@
         <nav class="sidebar-menu">
 
             <a href="{{ route('admin.dashboard') }}" class="menu-link">
-                Beranda
+                <span>Beranda</span>
             </a>
 
             <a href="{{ route('admin.produk.index') }}" class="menu-link active">
-                Produk
+                <span>Produk</span>
             </a>
 
             <a href="{{ route('admin.pesanan.index') }}" class="menu-link">
-                Pesanan
+                <span>Pesanan</span>
             </a>
 
         </nav>
@@ -1009,7 +1162,7 @@
         <header class="topbar">
 
             <div class="topbar-left">
-                <button class="menu-toggle" type="button">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Tampilkan atau sembunyikan sidebar">
                     <svg viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="1.8"
                          stroke-linecap="round">
@@ -1022,10 +1175,18 @@
                 <h1 class="page-title">Produk</h1>
             </div>
 
-            <div class="profile-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 12 6zm0 12.5a7.4 7.4 0 0 1-5.8-2.8c.1-1.9 3.9-2.9 5.8-2.9s5.7 1 5.8 2.9a7.4 7.4 0 0 1-5.8 2.8z"/>
-                </svg>
+            <div class="admin-profile" title="Administrator">
+                <div class="profile-avatar">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 12 6zm0 12.5a7.4 7.4 0 0 1-5.8-2.8c.1-1.9 3.9-2.9 5.8-2.9s5.7 1 5.8 2.9a7.4 7.4 0 0 1-5.8 2.8z"/>
+                    </svg>
+                </div>
+                <div class="profile-information">
+                    <span class="profile-name">
+                        {{ Auth::guard('admin')->user()->nama_admin ?? 'Nama Admin' }}
+                    </span>
+                    <span class="profile-role">Admin Kopi Gentala</span>
+                </div>
             </div>
 
         </header>
@@ -1647,6 +1808,15 @@
 </div>
 
 <script>
+
+    // Tombol hamburger untuk mengecilkan atau memperlebar sidebar.
+    const layoutProduk = document.querySelector('.layout');
+    const menuToggleProduk = document.getElementById('menuToggle');
+
+    menuToggleProduk.addEventListener('click', function () {
+        layoutProduk.classList.toggle('sidebar-collapsed');
+    });
+
 
     // Mengunduh laporan stok dan menampilkan pop-up setelah berhasil
     async function unduhLaporanStok(button) {
