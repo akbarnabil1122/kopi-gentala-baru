@@ -101,12 +101,28 @@
 <section class="br-produk-grid">
     @forelse ($produk as $p)
         @php
-            $foto = $p->url_gambar ?? ($p->gambar ? asset('images/produk/'.$p->gambar) : null);
+            /*
+             * Produk lama: produk1.png atau produk2.png
+             * Lokasi: public/images/produk/
+             *
+             * Produk hasil upload admin: produk/nama-file.jpg
+             * Lokasi: storage/app/public/produk/
+             */
+            $pathGambar = ltrim((string) $p->gambar, '/');
+
+            if ($pathGambar === '') {
+                $foto = null;
+            } elseif (str_starts_with($pathGambar, 'produk/')) {
+                $foto = asset('storage/' . $pathGambar);
+            } else {
+                $foto = asset('images/produk/' . $pathGambar);
+            }
         @endphp
+
         <article class="br-produk">
             <a href="{{ route('produk.detail', $p) }}" class="br-produk-foto">
                 @if ($foto)
-                    <img src="{{ $foto }}" alt="{{ $p->nama_produk }}">
+                    <img src="{{ $foto }}" alt="{{ $p->nama_produk }}" loading="lazy">
                 @endif
             </a>
             <h3>{{ $p->nama_produk }}</h3>

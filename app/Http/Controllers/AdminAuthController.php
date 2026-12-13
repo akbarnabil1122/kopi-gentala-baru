@@ -34,6 +34,11 @@ class AdminAuthController extends Controller
             $request->nama_pengguna
         )->first();
 
+        // Akun terkunci: tolak login walaupun kata sandi benar
+        if ($admin && $admin->locked_until && $admin->locked_until->isFuture()) {
+            return $this->akunTerkunci($admin);
+        }
+
         if (
             !$admin ||
             !Hash::check(
@@ -41,10 +46,27 @@ class AdminAuthController extends Controller
                 $admin->password_hash
             )
         ) {
+            // Kunci 15 menit setelah 5 kali gagal beruntun
+            if ($admin) {
+                $admin->failed_login_attempts++;
+
+                if ($admin->failed_login_attempts >= 5) {
+                    $admin->failed_login_attempts = 0;
+                    $admin->locked_until = now()->addMinutes(15);
+                    $admin->save();
+
+                    return $this->akunTerkunci($admin);
+                }
+
+                $admin->save();
+            }
+
             return back()
-                ->withInput()
+                ->withInput($request->only('nama_pengguna'))
                 ->with('error', 'Nama pengguna atau kata sandi salah.');
         }
+
+        $admin->forceFill(['failed_login_attempts' => 0, 'locked_until' => null])->save();
 
         // Membuat OTP enam digit
         $otp = (string) random_int(100000, 999999);
@@ -84,6 +106,15 @@ class AdminAuthController extends Controller
             ->route('admin.login')
             ->with('show_mfa', true)
             ->with('success', 'Kode OTP telah dikirim ke email admin.');
+    }
+
+    private function akunTerkunci(Admin $admin)
+    {
+        $menit = (int) ceil(now()->diffInMinutes($admin->locked_until, true));
+
+        return back()
+            ->withInput(request()->only('nama_pengguna'))
+            ->with('error', "Akun dikunci sementara. Coba lagi dalam {$menit} menit.");
     }
 
     // Memeriksa kode OTP

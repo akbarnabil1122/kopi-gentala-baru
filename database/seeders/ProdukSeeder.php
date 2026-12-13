@@ -10,21 +10,35 @@ class ProdukSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['Kopi Gentala – Biji Kopi Sangrai', 'Kopi Roasted', 'Biji kopi utuh pilihan yang disangrai sempurna untuk menjaga keaslian aroma dan rasa kuat khas Jangkat.', 500, 75000, 55000, 70, 'produk1.png'],
-            ['Kopi Gentala – Kopi Bubuk', 'Kopi Bubuk', 'Kopi bubuk siap seduh yang praktis dengan tekstur halus, menghadirkan kehangatan rasa yang pas di setiap cangkir.', 250, 50000, 35000, 50, 'produk2.png'],
+            [
+                'nama_produk' => 'Kopi Gentala – Biji Kopi Sangrai',
+                'jenis_kopi' => 'Kopi Roasted',
+                'deskripsi' => 'Biji kopi utuh pilihan yang disangrai sempurna untuk menjaga keaslian aroma dan rasa kuat khas Jangkat.',
+                'ukuran_kemasan' => 500,
+                'harga' => 75000,
+                'harga_modal' => 55000,
+                'stok' => 70,
+                'gambar' => 'produk1.png',
+                'status_aktif' => true,
+            ],
+            [
+                'nama_produk' => 'Kopi Gentala – Kopi Bubuk',
+                'jenis_kopi' => 'Kopi Bubuk',
+                'deskripsi' => 'Kopi bubuk siap seduh yang praktis dengan tekstur halus, menghadirkan kehangatan rasa yang pas di setiap cangkir.',
+                'ukuran_kemasan' => 250,
+                'harga' => 50000,
+                'harga_modal' => 35000,
+                'stok' => 50,
+                'gambar' => 'produk2.png',
+                'status_aktif' => true,
+            ],
         ];
 
-        foreach ($data as [$nama, $jenis, $deskripsi, $berat, $harga, $modal, $stok, $gambar]) {
-            Produk::firstOrCreate(['nama_produk' => $nama], [
-                'jenis_kopi' => $jenis,
-                'deskripsi' => $deskripsi,
-                'ukuran_kemasan' => $berat,
-                'harga' => $harga,
-                'harga_modal' => $modal,
-                'stok' => $stok,
-                'gambar' => $gambar,
-                'status_aktif' => true,
-            ]);
+        foreach ($data as $produk) {
+            Produk::updateOrCreate(
+                ['nama_produk' => $produk['nama_produk']],
+                $produk
+            );
         }
     }
 }
