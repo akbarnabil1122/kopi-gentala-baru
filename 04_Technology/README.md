@@ -29,3 +29,26 @@ Pertimbangan Khusus Pemilihan Hosting: Berdasarkan perbandingan pada fase peranc
 | 6 | Unggahan foto produk dibatasi jenis dan ukuran file. | KN-01 | Terpenuhi validasi berkas gambar maksimal 10 MB di AdminProdukController. |
 | 7 | HTTPS aktif, sertifikat valid, HTTP dialihkan ke HTTPS, dan port database 3306 tertutup dari publik. | KN-01 | Menunggu aktivasi hosting rancangan port & SSL Hostinger siap; pada uji/demo lokal masih berjalan via HTTP localhost/LAN (opsi self-signed SSL disiapkan). |
 | 8 | Backup otomatis harian (retensi 7 hari) dan uji restore maksimal 15 menit. | KN-07 | Terpenuhi di lokal teruji 7 Des 2026 (backup 1,267 dtk; restore 0,584 dtk; Task Scheduler 21.00 WIB). Skrip Cron Hostinger siap dijalankan saat hosting aktif. |
+
+Estimasi Kapasitas dan Biaya
+
+Dari sisi kapasitas, sistem ditargetkan mampu melayani minimal ±10 pengguna bersamaan secara stabil dengan waktu muat halaman katalog ≤ 3 detik pada koneksi seluler 4G dan penyimpanan pesanan ≤ 2 detik (KN-04). Berdasarkan dataset historis mitra sebanyak 191 baris pada 8 tabel inti (termasuk 30 transaksi periode 1 Oktober–17 November 2026) serta pengujian dump aktual berukuran ±31 KB untuk 61 baris, pertumbuhan data tekstual transaksi diperkirakan hanya berkisar ±0,5–2 MB per tahun. Sementara itu, penyimpanan aset visual (seluruh aset desain sekitar ±2 MB ditambah foto produk yang dibatasi maksimal 10 MB per varian dengan rencana ~2–20 varian) diperkirakan memerlukan ruang penyimpanan di bawah 500 MB per tahun. Angka tersebut berada jauh di bawah kapasitas 50 GB NVMe yang disediakan paket hosting pilihan.
+Dari sisi pembiayaan infrastruktur, tim membandingkan dua opsi paket Hostinger dan menyusun Total Cost of Ownership (TCO) selama 12 bulan untuk memastikan keterjangkauan bagi UMKM (KN-11). Rincian biaya server ini telah disampaikan dan diterima oleh mitra sesuai notulensi tanggal 24 November 2026.
+
+
+**Tabel 5.9 Perbandingan Estimasi Biaya Opsi Hosting dan TCO 12 Bulan**
+
+| **Komponen Biaya** | **Opsi A: Shared Hosting (Hostinger Unlimited — Dipilih)** | **Opsi B: VPS (Hostinger KVM 1 — Cadangan Roadmap)** |
+|---|---|---|
+| Spesifikasi Utama | Website tanpa batas, 50 GB NVMe, dikelola penyedia | 1 vCPU, RAM 4 GB, 50 GB NVMe, dikelola tim sendiri |
+| Harga Promo per Bulan | Rp35.900 (kontrak 48 bulan) | ± Rp116.900 (kontrak 24 bulan) |
+| Pembayaran di Muka (Sesuai Kontrak) | Rp1.723.200 | ± Rp2.805.600 |
+| Biaya Hosting Setara 12 Bulan (Promo) | Rp430.800 | Rp1.402.800 |
+| Domain (Tahun Pertama) | Rp0 (Gratis termasuk paket) | Rp0 (Gratis termasuk paket) |
+| Sertifikat SSL (HTTPS) | Rp0 (Gratis dari penyedia) | Rp0 (Let’s Encrypt / penyedia) |
+| Backup Harian & Repositori Git | Rp0 (Backup harian termasuk paket & GitHub gratis) | Rp0 (Mingguan gratis; harian via skrip Cron mandiri) |
+| Biaya Sistem Pembayaran & Pelacakan Resi | Rp0 (QRIS statis milik pemilik & tautan cekresi.com) | Rp0 (QRIS statis milik pemilik & tautan cekresi.com) |
+| Total TCO 12 Bulan (Tahun Pertama) | Rp430.800 (setara Rp35.900/bulan) | Rp1.402.800 (setara Rp116.900/bulan) |
+| Estimasi Biaya Perpanjangan (Tahun Berikutnya) | Rp121.900/bulan (Rp1.462.800/tahun) | ± Rp193.900/bulan (Rp2.326.800/tahun) |
+
+Berdasarkan perhitungan tersebut, Opsi A memiliki TCO tahun pertama Rp972.000 lebih hemat (sekitar sepertiga dari biaya VPS), sudah menyertakan backup harian terkelola, serta tidak menambah biaya transaksi di luar ketentuan MDR QRIS Bank Indonesia. Catatan arus kas mengenai kewajiban pembayaran di muka untuk kontrak 48 bulan dan tarif perpanjangan normal telah diinformasikan kepada pemilik sejak awal.
