@@ -16,3 +16,16 @@ Pemilihan tumpukan teknologi pada proyek Kopi Gentala mengacu pada Architecture 
 
 Pertimbangan Khusus Pemilihan Hosting: Berdasarkan perbandingan pada fase perancangan, Hostinger Shared Hosting (Opsi A) dipilih menggantikan VPS (Opsi B) karena biaya operasional tahunan jauh lebih ringan dan tim tidak dibebani administrasi sistem operasi serta firewall. Opsi VPS dicadangkan pada roadmap pengembangan lanjutan apabila trafik meningkat atau syarat teknis Laravel di shared hosting tidak terpenuhi.
 
+
+**Tabel 5.8 Status Pemenuhan Checklist Keamanan Infrastruktur dan Aplikasi**
+
+| **No.** | **Butir Pemeriksaan Keamanan** | **Ref. KN** | **Status & Bukti Aktual (Gate 3)** |
+|---|---|---|---|
+| 1 | Kata sandi pengguna dan admin tersimpan dalam bentuk hash bcrypt, tidak ada plaintext. | KN-01 | Terpenuhi diverifikasi pada tabel pelanggan dan admin (Hash::make / 2y). |
+| 2 | Login dibatasi (akun dikunci 15 menit setelah 5 kali gagal beruntun). | KN-01 | Terpenuhi sebagian berjalan penuh pada login pelanggan; kolom admin tersedia namun logika lockout admin belum diaktifkan (baru dibatasi 5 kali salah OTP). |
+| 3 | MFA aktif untuk akun admin melalui kode OTP 6 digit. | KN-01 | Terpenuhi diimplementasikan pada AdminAuthController via SMTP (berlaku 5 menit). |
+| 4 | Hak akses per peran berjalan (pelanggan tidak dapat mengakses fitur admin atau data pelanggan lain). | KN-01, KN-09 | Terpenuhi sebagian guard terpisah & isolasi data pelanggan berjalan (404); temuan Gate 2 pada rute /admin/pesanan tanpa middleware auth:admin menjadi butir perbaikan wajib sebelum rilis produksi. |
+| 5 | File .env tidak masuk ke repositori GitHub dan APP_DEBUG=false pada mode rilis. | KN-01 | Terpenuhi di repo .env dikecualikan di .gitignore dan tersedia .env.example; APP_DEBUG=false siap diterapkan di staging/produksi. |
+| 6 | Unggahan foto produk dibatasi jenis dan ukuran file. | KN-01 | Terpenuhi validasi berkas gambar maksimal 10 MB di AdminProdukController. |
+| 7 | HTTPS aktif, sertifikat valid, HTTP dialihkan ke HTTPS, dan port database 3306 tertutup dari publik. | KN-01 | Menunggu aktivasi hosting rancangan port & SSL Hostinger siap; pada uji/demo lokal masih berjalan via HTTP localhost/LAN (opsi self-signed SSL disiapkan). |
+| 8 | Backup otomatis harian (retensi 7 hari) dan uji restore maksimal 15 menit. | KN-07 | Terpenuhi di lokal teruji 7 Des 2026 (backup 1,267 dtk; restore 0,584 dtk; Task Scheduler 21.00 WIB). Skrip Cron Hostinger siap dijalankan saat hosting aktif. |
