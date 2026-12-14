@@ -7,7 +7,7 @@
 | TC-03 | Buka menu Pesanan, verifikasi pembayaran manual QRIS untuk pesanan masuk terbaru, ubah statusnya menjadi Dikirim, lalu masukkan jasa ekspedisi dan nomor resinya. | FR-13, FR-14, FR-15 | Status pembayaran berubah menjadi Sudah Dibayar, status pesanan berubah lewat dropdown (Dikemas/Dikirim/Diantar), dan nomor resi tersimpan. Lulus tanpa bantuan dan dalam waktu 2–3 menit. |
 | TC-04 | Buka halaman Beranda Dashboard, cek notifikasi pesanan masuk, lalu bacakan total penjualan bulan ini, jumlah produk terjual, dan keuntungan bulan berjalan. | FR-16 | Admin mudah memahami ringkasan metrik penjualan, profit bulanan, dan notifikasi pesanan masuk sesuai data transaksi terbaru. 100% sesuai database (KPI-3). |
 
-## UAT Pelanggan
+# UAT Pelanggan
 
 | ID | Skenario Uji | Menguji FR | Hasil yang Diharapkan |
 |---|---|---|---|
