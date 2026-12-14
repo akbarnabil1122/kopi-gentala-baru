@@ -105,7 +105,6 @@ Contohnya, alur checkout pelanggan pada simulasi UAT tercatat 52–92 detik, sed
 | Pelanggan Kopi Gentala | Informasi produk yang jelas, proses checkout yang mudah dan cepat, pembayaran, serta informasi status pesanan dan pelacakan pengiriman. | Pengguna sisi pelanggan dan responden UAT untuk memvalidasi alur belanja. |
 | Tim Pengembang Gen T | Kesesuaian solusi dengan kebutuhan mitra, keterlacakan kebutuhan, kualitas implementasi, dan penyelesaian artefak proyek. | Merancang arsitektur, mengembangkan MVP, melakukan pengujian, mendokumentasikan, dan mendampingi proses validasi. |
 | Dosen Pengampu — Muh. Subhan, S.ST., M.T. | Kepatuhan terhadap metodologi TOGAF ADM, mutu laporan, keterlacakan artefak, serta bukti implementasi dan validasi. | Memberikan pembinaan akademik dan mengevaluasi proses serta luaran proyek. |
-| Penyedia Layanan Eksternal — Kurir, CekResi.com, WhatsApp, dan Hostinger | Ketersediaan layanan pendukung, tautan konfirmasi, pelacakan resi, hosting, dan SSL. | Menyediakan layanan eksternal yang digunakan atau direncanakan untuk mendukung proses penjualan dan operasional sistem. |
 
 ---
 
