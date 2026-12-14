@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" id="d" targetNamespace="http://kopigentala" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <collaboration id="col">
+    <participant id="Pel" name="Pelanggan" processRef="pc" />
+    <participant id="KG" name="UMKM Kopi Gentala" processRef="pk" />
+    <participant id="Kurir" name="Kurir / Pengantar" />
+    <messageFlow id="m_c3_s" name="Pesanan" sourceRef="c3" targetRef="s" />
+    <messageFlow id="m_s3_c4" name="QRIS" sourceRef="s3" targetRef="c4" />
+    <messageFlow id="m_c4_s3" name="Bukti bayar" sourceRef="c4" targetRef="s3" />
+    <messageFlow id="m_s4_c5" name="Status dan resi" sourceRef="s4" targetRef="c5" />
+    <messageFlow id="m_k2_Kurir" name="Paket" sourceRef="k2" targetRef="Kurir" />
+    <textAnnotation id="d3">
+      <text>DIGABUNG: hitung, simpan, potong stok. DIHAPUS: salin pesanan dan catat di buku</text>
+    </textAnnotation>
+    <textAnnotation id="d5">
+      <text>DIHAPUS: jawab status dan resi satu per satu</text>
+    </textAnnotation>
+    <textAnnotation id="d6">
+      <text>DIHAPUS: rekap omzet manual (kini otomatis)</text>
+    </textAnnotation>
+    <textAnnotation id="d1">
+      <text>DIHAPUS: tanya produk dan stok lewat chat</text>
+    </textAnnotation>
+    <association id="as_d1" sourceRef="c2" targetRef="d1" />
+    <textAnnotation id="d2">
+      <text>DIOTOMASI: cek stok</text>
+    </textAnnotation>
+    <association id="as_d2" sourceRef="v" targetRef="d2" />
+    <textAnnotation id="d4">
+      <text>DIOTOMASI: tagihan QRIS dan batal otomatis</text>
+    </textAnnotation>
+    <association id="as_d4" sourceRef="s3" targetRef="d4" />
+    <textAnnotation id="L1">
+      <text>Hijau = diotomasi</text>
+    </textAnnotation>
+    <textAnnotation id="L2">
+      <text>Biru = digabung</text>
+    </textAnnotation>
+    <textAnnotation id="L3">
+      <text>Abu = dihapus (catatan)</text>
+    </textAnnotation>
+    <association id="as_d3" sourceRef="s2" targetRef="d3" />
+    <association id="as_d5" sourceRef="s4" targetRef="d5" />
+    <association id="as_d6" sourceRef="s5" targetRef="d6" />
+  </collaboration>
+  <process id="pc">
+    <startEvent id="cs" name="Buka website">
+      <outgoing>f_cs_c1</outgoing>
+    </startEvent>
+    <task id="c1" name="Daftar atau login">
+      <incoming>f_cs_c1</incoming>
+      <outgoing>f_c1_c2</outgoing>
+    </task>
+    <task id="c2" name="Pilih produk dan isi keranjang">
+      <incoming>f_c1_c2</incoming>
+      <outgoing>f_c2_c3</outgoing>
+    </task>
+    <task id="c3" name="Checkout: alamat dan metode kirim">
+      <incoming>f_c2_c3</incoming>
+      <outgoing>f_c3_c4</outgoing>
+    </task>
+    <task id="c4" name="Bayar QRIS dan kirim bukti via wa.me">
+      <incoming>f_c3_c4</incoming>
+      <outgoing>f_c4_c5</outgoing>
+    </task>
+    <task id="c5" name="Cek status dan resi di Akun Saya">
+      <incoming>f_c4_c5</incoming>
+      <outgoing>f_c5_ce</outgoing>
+    </task>
+    <endEvent id="ce" name="Paket diterima">
+      <incoming>f_c5_ce</incoming>
+    </endEvent>
+    <sequenceFlow id="f_cs_c1" name="" sourceRef="cs" targetRef="c1" />
+    <sequenceFlow id="f_c1_c2" name="" sourceRef="c1" targetRef="c2" />
+    <sequenceFlow id="f_c2_c3" name="" sourceRef="c2" targetRef="c3" />
+    <sequenceFlow id="f_c3_c4" name="" sourceRef="c3" targetRef="c4" />
+    <sequenceFlow id="f_c4_c5" name="" sourceRef="c4" targetRef="c5" />
+    <sequenceFlow id="f_c5_ce" name="" sourceRef="c5" targetRef="ce" />
+  </process>
+  <process id="pk">
+    <laneSet id="ls">
+      <lane id="Lk" name="Karyawan">
+        <flowNodeRef>k1</flowNodeRef>
+        <flowNodeRef>k2</flowNodeRef>
+      </lane>
+      <lane id="Lp" name="Pemilik / Admin">
+        <flowNodeRef>a1</flowNodeRef>
+        <flowNodeRef>g2</flowNodeRef>
+        <flowNodeRef>rt</flowNodeRef>
+        <flowNodeRef>a2</flowNodeRef>
+      </lane>
+      <lane id="Ls" name="Website">
+        <flowNodeRef>v</flowNodeRef>
+        <flowNodeRef>g1</flowNodeRef>
+        <flowNodeRef>x</flowNodeRef>
+        <flowNodeRef>s2</flowNodeRef>
+        <flowNodeRef>s3</flowNodeRef>
+        <flowNodeRef>s5</flowNodeRef>
+        <flowNodeRef>e</flowNodeRef>
+        <flowNodeRef>s</flowNodeRef>
+        <flowNodeRef>s4</flowNodeRef>
+        <flowNodeRef>xc</flowNodeRef>
+        <flowNodeRef>cn</flowNodeRef>
+        <flowNodeRef>bt</flowNodeRef>
+        <flowNodeRef>Gateway_1q56z4j</flowNodeRef>
+      </lane>
+    </laneSet>
+    <serviceTask id="v" name="Validasi stok">
+      <incoming>f_s_v</incoming>
+      <outgoing>f_v_g1</outgoing>
+    </serviceTask>
+    <exclusiveGateway id="g1" name="Stok cukup?">
+      <incoming>f_v_g1</incoming>
+      <outgoing>f_g1_s2</outgoing>
+      <outgoing>f_g1_x</outgoing>
+    </exclusiveGateway>
+    <endEvent id="x" name="Checkout ditolak">
+      <incoming>f_g1_x</incoming>
+    </endEvent>
+    <serviceTask id="s2" name="Hitung ongkir, simpan pesanan, kurangi stok">
+      <incoming>f_g1_s2</incoming>
+      <outgoing>f_s2_s3</outgoing>
+    </serviceTask>
+    <receiveTask id="s3" name="Tampilkan QRIS dan tunggu bukti bayar">
+      <incoming>f_s2_s3</incoming>
+      <outgoing>Flow_05jxrkc</outgoing>
+    </receiveTask>
+    <serviceTask id="s5" name="Perbarui dashboard omzet dan laba">
+      <incoming>f_s4_s5</incoming>
+      <outgoing>f_s5_e</outgoing>
+    </serviceTask>
+    <endEvent id="e" name="Pesanan selesai">
+      <incoming>f_s5_e</incoming>
+    </endEvent>
+    <userTask id="a1" name="Verifikasi bukti bayar dan ubah status">
+      <incoming>f_s3_a1</incoming>
+      <incoming>f_rt_a1</incoming>
+      <outgoing>f_a1_g2</outgoing>
+    </userTask>
+    <exclusiveGateway id="g2" name="Sesuai?">
+      <incoming>f_a1_g2</incoming>
+      <outgoing>f_g2_rt</outgoing>
+      <outgoing>f_g2_k1</outgoing>
+    </exclusiveGateway>
+    <userTask id="rt" name="Minta bukti ulang via chat">
+      <incoming>f_g2_rt</incoming>
+      <outgoing>f_rt_a1</outgoing>
+    </userTask>
+    <userTask id="a2" name="Input ekspedisi, resi dan status kirim">
+      <incoming>f_k2_a2</incoming>
+      <outgoing>f_a2_s4</outgoing>
+    </userTask>
+    <manualTask id="k1" name="Siapkan atau roasting dan kemas kopi">
+      <incoming>f_g2_k1</incoming>
+      <outgoing>f_k1_k2</outgoing>
+    </manualTask>
+    <manualTask id="k2" name="Serahkan paket ke kurir / pengantar">
+      <incoming>f_k1_k2</incoming>
+      <outgoing>f_k2_a2</outgoing>
+    </manualTask>
+    <startEvent id="s" name="Checkout masuk">
+      <outgoing>f_s_v</outgoing>
+      <messageEventDefinition id="md" />
+    </startEvent>
+    <serviceTask id="s4" name="Sinkronkan status dan resi">
+      <incoming>f_a2_s4</incoming>
+      <outgoing>f_s4_s5</outgoing>
+    </serviceTask>
+    <endEvent id="xc" name="Dibatalkan">
+      <incoming>f_cn_xc</incoming>
+    </endEvent>
+    <serviceTask id="cn" name="Batalkan pesanan dan kembalikan stok">
+      <incoming>f_bt_cn</incoming>
+      <outgoing>f_cn_xc</outgoing>
+    </serviceTask>
+    <intermediateCatchEvent id="bt" name="30 menit">
+      <incoming>Flow_113kws7</incoming>
+      <outgoing>f_bt_cn</outgoing>
+      <timerEventDefinition id="TimerEventDefinition_0ti1maz" />
+    </intermediateCatchEvent>
+    <exclusiveGateway id="Gateway_1q56z4j">
+      <incoming>Flow_05jxrkc</incoming>
+      <outgoing>f_s3_a1</outgoing>
+      <outgoing>Flow_113kws7</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="f_s_v" name="" sourceRef="s" targetRef="v" />
+    <sequenceFlow id="f_v_g1" name="" sourceRef="v" targetRef="g1" />
+    <sequenceFlow id="f_g1_s2" name="Ya" sourceRef="g1" targetRef="s2" />
+    <sequenceFlow id="f_g1_x" name="Tidak" sourceRef="g1" targetRef="x" />
+    <sequenceFlow id="f_s2_s3" name="" sourceRef="s2" targetRef="s3" />
+    <sequenceFlow id="Flow_05jxrkc" sourceRef="s3" targetRef="Gateway_1q56z4j" />
+    <sequenceFlow id="f_s4_s5" name="" sourceRef="s4" targetRef="s5" />
+    <sequenceFlow id="f_s5_e" name="" sourceRef="s5" targetRef="e" />
+    <sequenceFlow id="f_s3_a1" name="" sourceRef="Gateway_1q56z4j" targetRef="a1" />
+    <sequenceFlow id="f_rt_a1" name="" sourceRef="rt" targetRef="a1" />
+    <sequenceFlow id="f_a1_g2" name="" sourceRef="a1" targetRef="g2" />
+    <sequenceFlow id="f_g2_rt" name="Tidak" sourceRef="g2" targetRef="rt" />
+    <sequenceFlow id="f_g2_k1" name="Ya" sourceRef="g2" targetRef="k1" />
+    <sequenceFlow id="f_k2_a2" name="" sourceRef="k2" targetRef="a2" />
+    <sequenceFlow id="f_a2_s4" name="" sourceRef="a2" targetRef="s4" />
+    <sequenceFlow id="f_k1_k2" name="" sourceRef="k1" targetRef="k2" />
+    <sequenceFlow id="f_cn_xc" name="" sourceRef="cn" targetRef="xc" />
+    <sequenceFlow id="f_bt_cn" name="" sourceRef="bt" targetRef="cn" />
+    <sequenceFlow id="Flow_113kws7" sourceRef="Gateway_1q56z4j" targetRef="bt" />
+  </process>
+  <bpmndi:BPMNDiagram id="dg">
+    <bpmndi:BPMNPlane id="pl" bpmnElement="col">
+      <bpmndi:BPMNShape id="Pel_di" bpmnElement="Pel" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1400" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cs_di" bpmnElement="cs">
+        <dc:Bounds x="212" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="195" y="211" width="75" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c1_di" bpmnElement="c1">
+        <dc:Bounds x="270" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c2_di" bpmnElement="c2">
+        <dc:Bounds x="420" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c3_di" bpmnElement="c3">
+        <dc:Bounds x="570" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c4_di" bpmnElement="c4">
+        <dc:Bounds x="740" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="c5_di" bpmnElement="c5">
+        <dc:Bounds x="1190" y="150" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ce_di" bpmnElement="ce">
+        <dc:Bounds x="1502" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1445" y="155" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_cs_c1_di" bpmnElement="f_cs_c1">
+        <di:waypoint x="248" y="190" />
+        <di:waypoint x="270" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_c1_c2_di" bpmnElement="f_c1_c2">
+        <di:waypoint x="390" y="190" />
+        <di:waypoint x="420" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_c2_c3_di" bpmnElement="f_c2_c3">
+        <di:waypoint x="540" y="190" />
+        <di:waypoint x="570" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_c3_c4_di" bpmnElement="f_c3_c4">
+        <di:waypoint x="690" y="190" />
+        <di:waypoint x="740" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_c4_c5_di" bpmnElement="f_c4_c5">
+        <di:waypoint x="860" y="190" />
+        <di:waypoint x="1190" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_c5_ce_di" bpmnElement="f_c5_ce">
+        <di:waypoint x="1310" y="190" />
+        <di:waypoint x="1502" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="KG_di" bpmnElement="KG" isHorizontal="true">
+        <dc:Bounds x="160" y="300" width="1400" height="640" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ls_di" bpmnElement="Ls" isHorizontal="true">
+        <dc:Bounds x="190" y="300" width="1370" height="320" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lp_di" bpmnElement="Lp" isHorizontal="true">
+        <dc:Bounds x="190" y="620" width="1370" height="180" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lk_di" bpmnElement="Lk" isHorizontal="true">
+        <dc:Bounds x="190" y="800" width="1370" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="v_di" bpmnElement="v" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="580" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true">
+        <dc:Bounds x="695" y="415" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="685" y="378" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="x_di" bpmnElement="x">
+        <dc:Bounds x="612" y="502" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="560" y="540" width="100" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s2_di" bpmnElement="s2" bioc:stroke="#1565c0" bioc:fill="#e3efff">
+        <dc:Bounds x="780" y="400" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s3_di" bpmnElement="s3" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="930" y="400" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s5_di" bpmnElement="s5" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="1330" y="400" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="e_di" bpmnElement="e">
+        <dc:Bounds x="1462" y="422" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1445" y="462" width="70" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a1_di" bpmnElement="a1">
+        <dc:Bounds x="960" y="670" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g2_di" bpmnElement="g2" isMarkerVisible="true">
+        <dc:Bounds x="1105" y="685" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1135" y="665" width="50" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="rt_di" bpmnElement="rt">
+        <dc:Bounds x="820" y="670" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a2_di" bpmnElement="a2">
+        <dc:Bounds x="1190" y="670" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k1_di" bpmnElement="k1">
+        <dc:Bounds x="960" y="830" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="k2_di" bpmnElement="k2">
+        <dc:Bounds x="1190" y="830" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s_di" bpmnElement="s">
+        <dc:Bounds x="492" y="422" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="455" y="462" width="50" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="s4_di" bpmnElement="s4" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="1180" y="400" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="xc_di" bpmnElement="xc">
+        <dc:Bounds x="432" y="552" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415" y="591" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cn_di" bpmnElement="cn" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="720" y="530" width="120" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_03rff3z_di" bpmnElement="bt">
+        <dc:Bounds x="902" y="542" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="898" y="583" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1q56z4j_di" bpmnElement="Gateway_1q56z4j" isMarkerVisible="true">
+        <dc:Bounds x="995" y="535" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_s_v_di" bpmnElement="f_s_v">
+        <di:waypoint x="528" y="440" />
+        <di:waypoint x="580" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_v_g1_di" bpmnElement="f_v_g1">
+        <di:waypoint x="680" y="440" />
+        <di:waypoint x="695" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_g1_s2_di" bpmnElement="f_g1_s2">
+        <di:waypoint x="745" y="440" />
+        <di:waypoint x="780" y="440" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="750" y="420" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_g1_x_di" bpmnElement="f_g1_x">
+        <di:waypoint x="720" y="465" />
+        <di:waypoint x="720" y="520" />
+        <di:waypoint x="648" y="520" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="480" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_s2_s3_di" bpmnElement="f_s2_s3">
+        <di:waypoint x="900" y="440" />
+        <di:waypoint x="930" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05jxrkc_di" bpmnElement="Flow_05jxrkc">
+        <di:waypoint x="990" y="480" />
+        <di:waypoint x="990" y="508" />
+        <di:waypoint x="1020" y="508" />
+        <di:waypoint x="1020" y="535" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_s4_s5_di" bpmnElement="f_s4_s5">
+        <di:waypoint x="1300" y="440" />
+        <di:waypoint x="1330" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_s5_e_di" bpmnElement="f_s5_e">
+        <di:waypoint x="1450" y="440" />
+        <di:waypoint x="1462" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_s3_a1_di" bpmnElement="f_s3_a1">
+        <di:waypoint x="1020" y="585" />
+        <di:waypoint x="1020" y="670" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_rt_a1_di" bpmnElement="f_rt_a1">
+        <di:waypoint x="940" y="710" />
+        <di:waypoint x="960" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a1_g2_di" bpmnElement="f_a1_g2">
+        <di:waypoint x="1080" y="710" />
+        <di:waypoint x="1105" y="710" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_g2_rt_di" bpmnElement="f_g2_rt">
+        <di:waypoint x="1130" y="685" />
+        <di:waypoint x="1130" y="640" />
+        <di:waypoint x="880" y="640" />
+        <di:waypoint x="880" y="670" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1080" y="622" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_g2_k1_di" bpmnElement="f_g2_k1">
+        <di:waypoint x="1130" y="735" />
+        <di:waypoint x="1130" y="810" />
+        <di:waypoint x="1020" y="810" />
+        <di:waypoint x="1020" y="830" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1135" y="759" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_k2_a2_di" bpmnElement="f_k2_a2">
+        <di:waypoint x="1250" y="830" />
+        <di:waypoint x="1250" y="750" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_a2_s4_di" bpmnElement="f_a2_s4">
+        <di:waypoint x="1240" y="670" />
+        <di:waypoint x="1240" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_k1_k2_di" bpmnElement="f_k1_k2">
+        <di:waypoint x="1080" y="870" />
+        <di:waypoint x="1190" y="870" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_cn_xc_di" bpmnElement="f_cn_xc">
+        <di:waypoint x="720" y="570" />
+        <di:waypoint x="468" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_bt_cn_di" bpmnElement="f_bt_cn">
+        <di:waypoint x="902" y="560" />
+        <di:waypoint x="840" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_113kws7_di" bpmnElement="Flow_113kws7">
+        <di:waypoint x="995" y="560" />
+        <di:waypoint x="938" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Kurir_di" bpmnElement="Kurir" isHorizontal="true">
+        <dc:Bounds x="160" y="1000" width="1400" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d3_di" bpmnElement="d3" bioc:stroke="#1565c0" bioc:fill="#e3efff">
+        <dc:Bounds x="770" y="310" width="170" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d5_di" bpmnElement="d5" bioc:stroke="#757575" bioc:fill="#eeeeee">
+        <dc:Bounds x="1320" y="318" width="140" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d6_di" bpmnElement="d6" bioc:stroke="#757575" bioc:fill="#eeeeee">
+        <dc:Bounds x="1350" y="540" width="150" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d1_di" bpmnElement="d1" bioc:stroke="#757575" bioc:fill="#eeeeee">
+        <dc:Bounds x="490" y="95" width="190" height="45" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d2_di" bpmnElement="d2" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="635" y="345" width="95" height="45" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="d4_di" bpmnElement="d4" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="1090" y="340" width="130" height="60" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L1_di" bpmnElement="L1" bioc:stroke="#2e7d32" bioc:fill="#e3f2e3">
+        <dc:Bounds x="270" y="870" width="140" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L2_di" bpmnElement="L2" bioc:stroke="#1565c0" bioc:fill="#e3efff">
+        <dc:Bounds x="420" y="870" width="130" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L3_di" bpmnElement="L3" bioc:stroke="#757575" bioc:fill="#eeeeee">
+        <dc:Bounds x="580" y="870" width="170" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="m_c3_s_di" bpmnElement="m_c3_s">
+        <di:waypoint x="630" y="230" />
+        <di:waypoint x="630" y="270" />
+        <di:waypoint x="510" y="270" />
+        <di:waypoint x="510" y="422" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="539" y="273" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_s3_c4_di" bpmnElement="m_s3_c4">
+        <di:waypoint x="1005" y="400" />
+        <di:waypoint x="1005" y="260" />
+        <di:waypoint x="830" y="260" />
+        <di:waypoint x="830" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1010" y="265" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_c4_s3_di" bpmnElement="m_c4_s3">
+        <di:waypoint x="790" y="230" />
+        <di:waypoint x="790" y="290" />
+        <di:waypoint x="970" y="290" />
+        <di:waypoint x="970" y="400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="850" y="273" width="95" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_s4_c5_di" bpmnElement="m_s4_c5">
+        <di:waypoint x="1240" y="400" />
+        <di:waypoint x="1240" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1245" y="265" width="95" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_k2_Kurir_di" bpmnElement="m_k2_Kurir">
+        <di:waypoint x="1250" y="910" />
+        <di:waypoint x="1250" y="1000" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1255" y="960" width="55" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d1_di" bpmnElement="as_d1">
+        <di:waypoint x="480" y="150" />
+        <di:waypoint x="495" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d2_di" bpmnElement="as_d2">
+        <di:waypoint x="640" y="400" />
+        <di:waypoint x="650" y="390" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d4_di" bpmnElement="as_d4">
+        <di:waypoint x="1035" y="400" />
+        <di:waypoint x="1090" y="375" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d3_di" bpmnElement="as_d3">
+        <di:waypoint x="840" y="400" />
+        <di:waypoint x="828" y="385" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d5_di" bpmnElement="as_d5">
+        <di:waypoint x="1273" y="400" />
+        <di:waypoint x="1320" y="362" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_d6_di" bpmnElement="as_d6">
+        <di:waypoint x="1379" y="480" />
+        <di:waypoint x="1363" y="540" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
