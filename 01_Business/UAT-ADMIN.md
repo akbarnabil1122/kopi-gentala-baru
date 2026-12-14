@@ -1,4 +1,5 @@
 # UAT-ADMIN
+
 | **ID** | **Skenario Uji** | **Menguji FR** | **Hasil yang Diharapkan** |
 |:---|:---|:---|:---|
 | TC-01 | Masuk ke halaman Dashboard Admin menggunakan akun pengelola dan selesaikan verifikasi kode OTP (MFA). | FR-02, FR-03 | Admin berhasil lolos login dan verifikasi 6 digit OTP, kemudian masuk ke halaman Beranda Dashboard. Lulus tanpa bantuan dan dalam waktu 1–2 menit. |
