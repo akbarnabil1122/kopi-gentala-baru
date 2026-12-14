@@ -52,3 +52,5 @@ Dari sisi pembiayaan infrastruktur, tim membandingkan dua opsi paket Hostinger d
 | Estimasi Biaya Perpanjangan (Tahun Berikutnya) | Rp121.900/bulan (Rp1.462.800/tahun) | ± Rp193.900/bulan (Rp2.326.800/tahun) |
 
 Berdasarkan perhitungan tersebut, Opsi A memiliki TCO tahun pertama Rp972.000 lebih hemat (sekitar sepertiga dari biaya VPS), sudah menyertakan backup harian terkelola, serta tidak menambah biaya transaksi di luar ketentuan MDR QRIS Bank Indonesia. Catatan arus kas mengenai kewajiban pembayaran di muka untuk kontrak 48 bulan dan tarif perpanjangan normal telah diinformasikan kepada pemilik sejak awal.
+
+
